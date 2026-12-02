@@ -1,0 +1,2807 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NETSAT Prep — ฝึกทำข้อสอบจำลองแนว NETSAT ครบ 7 วิชา (วิชาละ 20 ข้อ)</title>
+  <meta name="description" content="ฝึกทำข้อสอบจำลองแนวสมรรถนะ NETSAT ครบ 7 วิชา วิชาละ 20 ข้อ มีระบบจับเวลา วิเคราะห์จุดอ่อนรายบท และเฉลยวิธีทำละเอียด (ข้อสอบจำลอง ไม่ใช่ข้อสอบจริง)" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="th_TH" />
+  <meta property="og:title" content="NETSAT Prep — ฝึกทำข้อสอบจำลองแนว NETSAT ครบ 7 วิชา" />
+  <meta property="og:description" content="ข้อสอบจำลอง 7 วิชา วิชาละ 20 ข้อ พร้อมจับเวลา วิเคราะห์จุดอ่อน และเฉลยละเอียด" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+            body: ['Sarabun', 'Prompt', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 45%, #f8fafc 100%);
+      min-height: 100vh;
+    }
+    .question-text, .solution-text {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.32s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div onclick="goHome()" class="flex items-center gap-2.5 cursor-pointer group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <span class="font-bold text-lg tracking-tight text-slate-900 block leading-none">NETSAT <span class="text-sky-600">Prep</span></span>
+          <span class="text-[11px] text-slate-500 font-medium">ข้อสอบจำลองฝึกซ้อม • ไม่ใช่ข้อสอบจริง</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openStatsModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-sky-50 hover:text-sky-700 transition-colors border border-slate-200/80">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-sky-600"></i>
+          <span>สถิติการสอบ</span>
+          <span id="nav-history-badge" class="ml-1 px-1.5 py-0.5 text-xs font-semibold rounded-full bg-sky-600 text-white hidden">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Wrapper -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-9 pb-8">
+
+    <!-- =================================================================
+         PAGE 1: SUBJECT SELECTION (CLEAN CHECKBOX + FLOATING WHITE CONFIRM CARD)
+    ================================================================== -->
+    <section id="page-1" class="fade-in">
+      <!-- Hero Banner -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 mb-7 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-48 h-48 bg-sky-100/70 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute right-20 -bottom-16 w-44 h-44 bg-indigo-100/60 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-semibold mb-3">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>ข้อสอบจำลองฝึกซ้อม • ครบ 7 วิชา วิชาละ 20 ข้อ</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2 leading-snug">
+            เลือกรายวิชาที่ต้องการติวสอบ NETSAT
+          </h1>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            ฝึกทำข้อสอบวัดสมรรถนะชุดเต็ม 20 ข้อต่อวิชา พร้อมระบบจับเวลา วิเคราะห์จุดอ่อนรายบท และแสดงวิธีทำละเอียดใต้คำตอบที่ถูกต้องทุกข้อ
+          </p>
+        </div>
+      </div>
+
+      <div class="mb-7 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-amber-900 leading-relaxed flex items-start gap-3">
+        <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+        <p>ข้อสอบทั้งหมดในเว็บนี้เป็น <strong>ข้อสอบจำลอง</strong> ที่เขียนขึ้นใหม่เพื่อฝึกซ้อม ไม่ใช่ข้อสอบจริง และไม่ได้เกี่ยวข้องกับมหาวิทยาลัยขอนแก่นหรือผู้จัดสอบ NETSAT</p>
+      </div>
+
+      <!-- Step Title -->
+      <div class="flex items-center justify-between mb-4 px-1">
+        <h2 class="text-base sm:text-lg font-semibold text-slate-800 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-sky-600 text-white text-xs flex items-center justify-center font-bold">1</span>
+          เลือกวิชาที่ต้องการติวสอบ
+        </h2>
+        <span id="selected-subject-label" class="text-xs sm:text-sm font-medium text-slate-500">ยังไม่ได้เลือกรายวิชา</span>
+      </div>
+
+      <!-- 7 Subjects Grid -->
+      <div id="subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Recent History Preview -->
+      <div class="mt-8">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+            <i data-lucide="history" class="w-5 h-5 text-sky-600"></i>
+            ประวัติและสถิติการสอบล่าสุด
+          </h3>
+          <button onclick="openStatsModal()" class="text-sm font-medium text-sky-600 hover:text-sky-700 hover:underline flex items-center gap-1">
+            <span>ดูทั้งหมด</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="home-recent-stats" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         FLOATING SUBJECT CONFIRMATION WINDOW (MATCHES REFERENCE IMAGE)
+    ================================================================== -->
+    <div id="floating-confirm-bar" class="fixed bottom-4 inset-x-0 z-40 px-4 pointer-events-none transition-all duration-300 translate-y-40 opacity-0">
+      <div class="max-w-md mx-auto bg-white rounded-[28px] p-5 shadow-[0_18px_45px_rgba(15,23,42,0.16)] border border-slate-200/80 pointer-events-auto">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-sky-100/90 text-sky-600 flex items-center justify-center shrink-0">
+            <i data-lucide="book-open-check" class="w-7 h-7"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs sm:text-sm text-slate-500 font-medium mb-0.5">วิชาที่เลือกปัจจุบัน</p>
+            <p id="confirm-subject-name" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+              ความฉลาดรู้ทั่วไปด้านภาษาอังกฤษ
+            </p>
+          </div>
+        </div>
+        <button onclick="confirmSubject()" class="w-full py-3.5 px-6 rounded-2xl font-bold text-base sm:text-lg text-white bg-gradient-to-r from-[#0284c7] via-[#1d63dc] to-[#4338ca] hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-blue-600/25">
+          <span>ยืนยันรายวิชา</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         PAGE 2: SUBJECT DETAILS & EXAM BLUEPRINT (PREVIOUS VERSION)
+    ================================================================== -->
+    <section id="page-2" class="hidden fade-in">
+      <button onclick="goToPage(1)" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-sky-600 mb-5 transition-colors">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>ย้อนกลับไปเลือกวิชา</span>
+      </button>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
+        <!-- Subject Header Banner -->
+        <div id="detail-banner" class="p-6 sm:p-8 bg-gradient-to-r from-sky-600 to-indigo-600 text-white">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span id="detail-code" class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold tracking-wider">NETSAT 103</span>
+            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-medium">แบบปรนัย 4 ตัวเลือก • 20 ข้อ</span>
+            <span class="px-3 py-1 rounded-full bg-amber-400/25 border border-amber-200/40 text-amber-100 text-xs font-semibold">ข้อสอบจำลอง ไม่ใช่ข้อสอบจริง</span>
+          </div>
+          <h1 id="detail-title" class="text-2xl sm:text-3xl font-bold mb-2">ชื่อวิชา</h1>
+          <p id="detail-subtitle" class="text-white/90 text-sm sm:text-base max-w-2xl">คำอธิบายรายวิชาและสมรรถนะที่วัด</p>
+        </div>
+
+        <!-- Body -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- 4 Key Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center gap-2 text-slate-500 text-xs mb-1">
+                <i data-lucide="file-question" class="w-4 h-4 text-sky-600"></i>
+                <span>จำนวนข้อสอบ</span>
+              </div>
+              <p id="detail-q-count" class="text-xl font-bold text-slate-900">20 ข้อ</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center gap-2 text-slate-500 text-xs mb-1">
+                <i data-lucide="clock" class="w-4 h-4 text-amber-500"></i>
+                <span>เวลาแนะนำ</span>
+              </div>
+              <p id="detail-time" class="text-xl font-bold text-slate-900">45 นาที</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center gap-2 text-slate-500 text-xs mb-1">
+                <i data-lucide="award" class="w-4 h-4 text-emerald-600"></i>
+                <span>เกณฑ์เป้าหมาย</span>
+              </div>
+              <p class="text-xl font-bold text-slate-900">80% ขึ้นไป</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="flex items-center gap-2 text-slate-500 text-xs mb-1">
+                <i data-lucide="lightbulb" class="w-4 h-4 text-indigo-600"></i>
+                <span>รูปแบบเฉลย</span>
+              </div>
+              <p class="text-base font-bold text-slate-900 mt-0.5">หลังส่งครบ 20 ข้อ</p>
+            </div>
+          </div>
+
+          <!-- 3-Year Exam Trend Analysis -->
+          <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200/80">
+            <h3 class="text-sm font-bold text-sky-950 mb-1.5 flex items-center gap-2">
+              <i data-lucide="trending-up" class="w-4 h-4 text-sky-600"></i>
+              แนวสมรรถนะที่ชุดฝึกนี้เน้น (ผู้จัดทำประมาณการเอง ไม่ใช่ข้อมูลทางการ)
+            </h3>
+            <p id="detail-trend" class="text-sm text-sky-900/90 leading-relaxed">
+              รายละเอียดแนวโน้มข้อสอบ...
+            </p>
+          </div>
+
+          <!-- Topics Covered -->
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <i data-lucide="layers" class="w-5 h-5 text-sky-600"></i>
+              ขอบเขตเนื้อหาและบทเรียนที่ออกสอบในชุดนี้
+            </h3>
+            <div id="detail-topics" class="flex flex-wrap gap-2">
+              <!-- Topic pills -->
+            </div>
+          </div>
+
+          <!-- Instructions -->
+          <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200/80">
+            <h3 class="text-sm font-bold text-amber-900 mb-2.5 flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-amber-600"></i>
+              คำชี้แจงก่อนเริ่มทำแบบทดสอบ
+            </h3>
+            <ul class="space-y-1.5 text-sm text-amber-900/90 list-disc list-inside">
+              <li>แบบทดสอบมีจำนวน <strong>20 ข้อ</strong> รูปแบบปรนัยเลือกตอบ (ก, ข, ค, ง) ข้อละ 1 คำตอบที่ถูกต้องที่สุด</li>
+              <li>ระบบจะเริ่มจับเวลาทันทีเมื่อกดปุ่ม <strong>"เริ่มทำแบบทดสอบ"</strong> เพื่อใช้ประเมินความเร็วในการทำข้อสอบจริง</li>
+              <li>สามารถกดปุ่ม <strong>"ปักธงทบทวน"</strong> ในข้อที่ยังไม่มั่นใจ และกดย้อนกลับไปแก้ไขได้ตลอดเวลาก่อนส่ง</li>
+              <li><strong>วิธีทำและเฉลยละเอียด</strong> จะแสดงใต้ตัวเลือกที่ถูกต้องทุกข้อทันทีหลังจากกดส่งคำตอบ</li>
+            </ul>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-end gap-3">
+            <button onclick="goToPage(1)" class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+              เปลี่ยนรายวิชา
+            </button>
+            <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 shadow-lg shadow-sky-600/25 transition-all flex items-center justify-center gap-2">
+              <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+              <span>เริ่มทำแบบทดสอบ (20 ข้อ)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PAGE 3: MULTIPLE CHOICE QUIZ (NO QUESTION GRID NAVIGATOR)
+    ================================================================== -->
+    <section id="page-3" class="hidden fade-in">
+      <!-- Top Quiz Status Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="quiz-subject-badge" class="px-3 py-1 rounded-lg bg-sky-50 text-sky-700 font-semibold text-xs sm:text-sm border border-sky-200">
+            วิชา
+          </span>
+          <span id="quiz-progress-text" class="text-sm font-bold text-slate-800">
+            ข้อที่ 1 / 20
+          </span>
+          <span id="quiz-answered-count" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium border border-emerald-200">
+            ตอบแล้ว 0/20
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button id="btn-flag-q" onclick="toggleFlagQuestion()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 transition-colors flex items-center gap-1.5">
+            <i data-lucide="flag" class="w-4 h-4"></i>
+            <span>ปักธงทบทวน</span>
+          </button>
+
+          <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-sm shadow-inner">
+            <i data-lucide="timer" class="w-4 h-4 text-sky-400 animate-pulse"></i>
+            <span id="quiz-timer">00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-6">
+        <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-indigo-600 transition-all duration-300" style="width: 5%"></div>
+      </div>
+
+      <!-- Question Card (Full Width, Clean Focus without Question Grid Navigator) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/90 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span id="q-number-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+              ข้อที่ 1 จาก 20
+            </span>
+            <span id="q-year-badge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 text-xs font-semibold">
+              ข้อสอบจำลอง
+            </span>
+          </div>
+          <span id="q-topic-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">
+            <i data-lucide="tag" class="w-3 h-3"></i>
+            <span>บทเรียน</span>
+          </span>
+        </div>
+
+        <!-- Question Text -->
+        <div id="q-prompt" class="question-text text-lg sm:text-xl font-semibold text-slate-900 leading-relaxed mb-6 whitespace-pre-line">
+          คำถาม...
+        </div>
+
+        <!-- Choices -->
+        <div id="q-choices" class="space-y-3">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="flex items-center justify-between gap-3">
+        <button id="btn-prev-q" onclick="prevQuestion()" class="px-5 py-3 rounded-xl font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 shadow-sm transition-all">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          <span>ข้อก่อนหน้า</span>
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <button onclick="attemptSubmitQuiz()" class="px-4 py-3 rounded-xl font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-sm transition-all hidden sm:flex items-center gap-1.5">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>ส่งข้อสอบเลย</span>
+          </button>
+
+          <button id="btn-next-q" onclick="nextQuestion()" class="px-6 py-3 rounded-xl font-semibold text-white bg-sky-600 hover:bg-sky-700 flex items-center gap-2 shadow-sm transition-all">
+            <span>ข้อถัดไป</span>
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+
+          <button id="btn-submit-quiz" onclick="attemptSubmitQuiz()" class="hidden px-7 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 flex items-center gap-2 shadow-lg shadow-emerald-600/20 transition-all">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            <span>ส่งคำตอบและดูเฉลย</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PAGE 4: RESULTS, TOPIC ANALYTICS, RECOMMENDATIONS & SOLUTIONS
+    ================================================================== -->
+    <section id="page-4" class="hidden fade-in space-y-8">
+      <!-- Result Summary Card -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-900 via-sky-900 to-indigo-900 p-6 sm:p-8 text-white">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-2">
+                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                <span>บันทึกสถิติการสอบลงในเครื่องเรียบร้อยแล้ว</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-bold">สรุปผลการทดสอบ NETSAT</h1>
+              <p id="res-subject-name" class="text-sky-200 text-sm sm:text-base mt-1">วิชา...</p>
+            </div>
+
+            <div class="flex items-center gap-4 bg-white/10 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-white/15 self-start sm:self-auto">
+              <div>
+                <p class="text-xs text-sky-200">คะแนนที่ได้</p>
+                <p id="res-score-ratio" class="text-2xl sm:text-3xl font-bold text-white">16 / 20</p>
+              </div>
+              <div class="h-10 w-px bg-white/20"></div>
+              <div>
+                <p class="text-xs text-sky-200">คิดเป็นร้อยละ</p>
+                <p id="res-percentage" class="text-2xl sm:text-3xl font-bold text-emerald-400">80%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- 4 Stat Boxes -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                <i data-lucide="list-checks" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500 font-medium">ทำข้อสอบทั้งหมด</p>
+                <p id="stat-total" class="text-xl font-bold text-slate-900">20 ข้อ</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs text-emerald-700 font-medium">ตอบถูก</p>
+                <p id="stat-correct" class="text-xl font-bold text-emerald-700">16 ข้อ</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                <i data-lucide="x" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs text-rose-700 font-medium">ตอบผิด</p>
+                <p id="stat-wrong" class="text-xl font-bold text-rose-700">4 ข้อ</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs text-amber-700 font-medium">ระยะเวลาที่ใช้</p>
+                <p id="stat-duration" class="text-lg sm:text-xl font-bold text-amber-800">12 นาที 30 วิ</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topic Breakdown Progress Bars -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <h3 class="text-sm font-bold text-slate-800 mb-3.5 flex items-center gap-2">
+              <i data-lucide="pie-chart" class="w-4 h-4 text-sky-600"></i>
+              ความแม่นยำแยกตามบทเรียน (Topic Mastery)
+            </h3>
+            <div id="topic-breakdown-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+          <!-- Study Recommendations Box -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-indigo-50/80 border border-indigo-200">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-base font-bold text-indigo-950 mb-1">คำแนะนำบทเรียนที่ควรศึกษาเพิ่มเติม</h3>
+                <p id="recommendation-text" class="text-sm text-indigo-900/90 leading-relaxed mb-3">
+                  กำลังวิเคราะห์จุดที่ควรพัฒนา...
+                </p>
+                <div id="weak-topics-list" class="flex flex-wrap gap-2">
+                  <!-- Weak topic pills -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="openStatsModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 transition-colors flex items-center gap-2">
+              <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+              <span>ดูประวัติสถิติทั้งหมด</span>
+            </button>
+
+            <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+              <button onclick="retakeQuiz()" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>ทำชุดนี้ซ้ำอีกครั้ง</span>
+              </button>
+              <button onclick="goHome()" class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-sky-600 hover:bg-sky-700 shadow-sm transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="home" class="w-4 h-4"></i>
+                <span>เลือกติววิชาอื่น</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Solutions Section -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
+          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="file-check-2" class="w-6 h-6 text-emerald-600"></i>
+            เฉลยและวิธีทำละเอียดครบทั้ง 20 ข้อ
+          </h2>
+          <div class="flex items-center gap-2">
+            <button onclick="filterSolutions('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition-colors">ทั้งหมด (20)</button>
+            <button onclick="filterSolutions('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-rose-700 border border-rose-200 hover:bg-rose-50 transition-colors">เฉพาะข้อที่ผิด</button>
+          </div>
+        </div>
+
+        <div id="solutions-container" class="space-y-6">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-44 text-center text-xs text-slate-500 leading-relaxed">
+    <p>NETSAT Prep เป็นเว็บฝึกซ้อมที่จัดทำขึ้นเอง ข้อสอบเป็นข้อสอบจำลอง ไม่ใช่ข้อสอบจริง และไม่ได้รับการรับรองจากมหาวิทยาลัยขอนแก่นหรือผู้จัดสอบ NETSAT<br />รหัสวิชา เวลา และรูปแบบข้อสอบเป็นการประมาณการ โปรดตรวจสอบประกาศอย่างเป็นทางการก่อนสอบจริง</p>
+    <p class="mt-2">สถิติการสอบบันทึกไว้ในเบราว์เซอร์ของคุณเท่านั้น</p>
+    <p class="mt-4 text-sm font-semibold text-slate-700">จัดทำโดย นายมงคลชัย คลาพิมาย</p>
+  </footer>
+  <noscript><p style="padding:24px;text-align:center">กรุณาเปิดใช้งาน JavaScript เพื่อใช้งานเว็บไซต์นี้</p></noscript>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">ยังทำข้อสอบไม่ครบ 20 ข้อ</h3>
+      <p id="confirm-modal-msg" class="text-sm text-slate-600 mb-6 leading-relaxed">
+        คุณยังไม่ได้เลือกคำตอบบางข้อ ข้อที่เว้นว่างไว้จะถูกนับเป็นตอบผิด ต้องการส่งคำตอบเลยหรือไม่?
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+          กลับไปทำต่อ
+        </button>
+        <button onclick="finalizeQuizSubmission()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors">
+          ยืนยันส่งคำตอบ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Past Exam Statistics Modal -->
+  <div id="stats-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-100 fade-in">
+      <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">สถิติและประวัติการทำข้อสอบ NETSAT</h3>
+            <p class="text-xs text-slate-500">บันทึกคะแนน จำนวนข้อถูก-ผิด เวลาที่ใช้ และบทที่ควรทบทวนอัตโนมัติ</p>
+          </div>
+        </div>
+        <button onclick="closeStatsModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="stats-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
+        <!-- Injected via JS -->
+      </div>
+
+      <div class="p-4 sm:p-5 border-t border-slate-100 bg-slate-50/80 rounded-b-3xl flex items-center justify-between">
+        <button id="btn-clear-history" onclick="clearExamHistory()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-rose-600 hover:bg-rose-50 transition-colors flex items-center gap-1.5">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+          <span>ล้างประวัติทั้งหมด</span>
+        </button>
+        <button onclick="closeStatsModal()" class="px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900 transition-colors">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5">
+      <i data-lucide="info" class="w-4 h-4 text-sky-400"></i>
+      <span id="toast-message">ข้อความแจ้งเตือน</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE NETSAT QUESTION BANK: ALL 7 SUBJECTS × 20 QUESTIONS = 140 QUESTIONS
+    //    Original practice questions (unofficial, not actual exam items)
+    // =========================================================================
+    function refreshIcons() {
+      try { if (window.lucide) lucide.createIcons(); } catch (e) { console.warn(e); }
+    }
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const SUBJECTS_DATA = [
+      {
+        id: 'math',
+        code: 'NETSAT 103',
+        name: 'ความฉลาดรู้ทั่วไปด้านคณิตศาสตร์',
+        shortName: 'คณิตศาสตร์ (Mathematics)',
+        subtitle: 'วัดสมรรถนะการคิดคำนวณ การแก้ปัญหาเชิงสถานการณ์ ฟังก์ชัน สถิติและความน่าจะเป็น',
+        icon: 'calculator',
+        color: 'from-blue-600 to-indigo-600',
+        badgeBg: 'bg-blue-50 text-blue-700 border-blue-200',
+        iconBg: 'bg-blue-100 text-blue-600',
+        recommendedTime: '45 นาที',
+        trendSummary: 'เน้นโจทย์สถานการณ์ประยุกต์ (Word Problems) มากกว่าการคำนวณสูตรซับซ้อน ในเรื่องฟังก์ชันเอกซ์โพเนนเชียล-ลอการิทึม ลำดับอนุกรมในชีวิตประจำวัน การแปลความหมายกราฟ สถิติและการแจกแจงปกติ รวมถึงความน่าจะเป็นแบบมีเงื่อนไข',
+        topics: ['เลขยกกำลังและลอการิทึม', 'ลำดับและอนุกรมประยุกต์', 'ฟังก์ชันและกราฟ', 'สถิติและการวิเคราะห์ข้อมูล', 'ความน่าจะเป็น', 'เรขาคณิตวิเคราะห์และเวกเตอร์'],
+        questions: [
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ลำดับและอนุกรมประยุกต์',
+            prompt: 'ร้านกาแฟแห่งหนึ่งจัดโปรโมชันสะสมแต้ม โดยวันแรกที่ซื้อจะได้ 3 แต้ม และในวันถัดๆ ไปจะได้แต้มเพิ่มขึ้นวันละ 4 แต้มจากวันก่อนหน้า หากนักเรียนซื้อกาแฟติดต่อกันเป็นเวลา 10 วัน จะได้รับแต้มสะสมรวมทั้งหมดกี่แต้ม?',
+            choices: ['190 แต้ม', '210 แต้ม', '230 แต้ม', '250 แต้ม'],
+            correctIndex: 1,
+            solution: 'โจทย์เป็นอนุกรมเลขคณิต โดยมี a₁ = 3, d = 4, n = 10\n• ใช้สูตร Sₙ = (n/2) × [2a₁ + (n - 1)d]\n• S₁₀ = (10/2) × [2(3) + 9(4)] = 5 × (6 + 36) = 210 แต้ม'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'สถิติและการวิเคราะห์ข้อมูล',
+            prompt: 'ข้อมูลชุดหนึ่งประกอบด้วยจำนวนเต็มบวก 5 จำนวน เรียงจากน้อยไปมากได้แก่ 12, 15, x, 22, 27 ถ้าค่าเฉลี่ยเลขคณิตของข้อมูลชุดนี้เท่ากับมัธยฐาน แล้วค่าของ x มีค่าเท่าใด?',
+            choices: ['18', '19', '20', '21'],
+            correctIndex: 1,
+            solution: 'ข้อมูลเรียงจากน้อยไปมากมี 5 จำนวน มัธยฐานคือตำแหน่งที่ 3 ซึ่งเท่ากับ x\n• ตั้งสมการ: (12 + 15 + x + 22 + 27) / 5 = x\n• 76 + x = 5x ⇒ 4x = 76 ⇒ x = 19 (สอดคล้องกับ 15 < 19 < 22)'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'เลขยกกำลังและลอการิทึม',
+            prompt: 'ประชากรแบคทีเรียในจานเพาะเชื้อเพิ่มขึ้นเป็น 2 เท่าในทุกๆ 3 ชั่วโมง หากเริ่มต้นมีแบคทีเรียอยู่ 500 ตัว เมื่อเวลาผ่านไป 12 ชั่วโมง จะมีแบคทีเรียทั้งหมดกี่ตัว?',
+            choices: ['4,000 ตัว', '6,000 ตัว', '8,000 ตัว', '16,000 ตัว'],
+            correctIndex: 2,
+            solution: 'จำนวนรอบที่แบ่งตัวในช่วง 12 ชั่วโมง = 12 ÷ 3 = 4 รอบ\n• N(12) = 500 × 2⁴ = 500 × 16 = 8,000 ตัว'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'ฟังก์ชันและกราฟ',
+            prompt: 'บริษัทผลิตสินค้ามีต้นทุนคงที่ 4,000 บาท และต้นทุนผันแปรชิ้นละ 30 บาท หากตั้งราคาขายชิ้นละ 50 บาท บริษัทต้องผลิตและขายสินค้าอย่างน้อยกี่ชิ้นจึงจะเริ่มมีกำไร (มากกว่าจุดคุ้มทุน)?',
+            choices: ['199 ชิ้น', '200 ชิ้น', '201 ชิ้น', '250 ชิ้น'],
+            correctIndex: 2,
+            solution: 'ต้นทุนรวม C(x) = 4,000 + 30x และรายได้ R(x) = 50x\n• จุดคุ้มทุน R(x) = C(x) ⇒ 50x = 4,000 + 30x ⇒ x = 200 ชิ้น\n• ต้องการ "เริ่มมีกำไร" ต้องขายมากกว่า 200 ชิ้น นั่นคืออย่างน้อย 201 ชิ้น'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'เรขาคณิตวิเคราะห์และเวกเตอร์',
+            prompt: 'เส้นตรง L ผ่านจุด (2, 5) และตั้งฉากกับเส้นตรง 2x + 4y - 7 = 0 ความชันของเส้นตรง L มีค่าเท่ากับข้อใด?',
+            choices: ['-2', '-1/2', '1/2', '2'],
+            correctIndex: 3,
+            solution: 'จัดรูปเส้นตรงที่กำหนด: 4y = -2x + 7 ⇒ y = (-1/2)x + 7/4 จะได้ความชัน m₁ = -1/2\n• เส้นตรง L ตั้งฉากกัน ดังนั้น m₁ × m₂ = -1 ⇒ (-1/2) × m₂ = -1 ⇒ m₂ = 2'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'เลขยกกำลังและลอการิทึม',
+            prompt: 'สารกัมมันตรังสีชนิดหนึ่งมีครึ่งชีวิต (Half-life) เท่ากับ 20 ปี หากเริ่มต้นมีสารนี้อยู่ 160 กรัม จะต้องใช้เวลานานกี่ปีสารนี้จึงจะสลายตัวจนเหลืออยู่เพียง 10 กรัม?',
+            choices: ['40 ปี', '60 ปี', '80 ปี', '100 ปี'],
+            correctIndex: 2,
+            solution: 'ใช้สูตรปริมาณสารที่เหลือ N(t) = N₀ × (1/2)ⁿ เมื่อ n คือจำนวนรอบครึ่งชีวิต\n• 10 = 160 × (1/2)ⁿ ⇒ (1/2)ⁿ = 10/160 = 1/16 = (1/2)⁴ ⇒ n = 4 รอบ\n• ใช้เวลาทั้งหมด = 4 × 20 = 80 ปี'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'ความน่าจะเป็น',
+            prompt: 'กล่องใบหนึ่งมีลูกบอลสีแดง 4 ลูก และสีฟ้า 6 ลูก สุ่มหยิบลูกบอลขึ้นมาพร้อมกัน 2 ลูก ความน่าจะเป็นที่จะหยิบได้ลูกบอลสีเดียวกันทั้งสองลูกมีค่าเท่าใด?',
+            choices: ['7/15', '8/15', '2/5', '3/5'],
+            correctIndex: 0,
+            solution: 'จำนวนวิธีทั้งหมด n(S) = C(10, 2) = (10 × 9)/2 = 45 วิธี\n• กรณีได้สีแดงทั้งคู่ = C(4, 2) = 6 วิธี\n• กรณีได้สีฟ้าทั้งคู่ = C(6, 2) = 15 วิธี\n• n(E) = 6 + 15 = 21 วิธี ⇒ P(E) = 21/45 = 7/15'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ฟังก์ชันและกราฟ',
+            prompt: 'ชาวสวนต้องการล้อมรั้วแปลงผักรูปสี่เหลี่ยมผืนผ้าติดริมแม่น้ำ (ไม่ต้องล้อมรั้วด้านที่ติดแม่น้ำ) โดยมีวัสดุทำรั้วยาวรวม 60 เมตร แปลงผักนี้จะมีพื้นที่มากที่สุดกี่ตารางเมตร?',
+            choices: ['225 ตารางเมตร', '400 ตารางเมตร', '450 ตารางเมตร', '900 ตารางเมตร'],
+            correctIndex: 2,
+            solution: 'ให้ด้านกว้าง (ตั้งฉากแม่น้ำ) ยาว x เมตร ทั้งสองด้าน ด้านยาวขนานแม่น้ำจะยาว 60 - 2x เมตร\n• พื้นที่ A(x) = x(60 - 2x) = -2x² + 60x\n• จุดยอดของพาราโบลาคว่ำอยู่ที่ x = -b/(2a) = -60 / (2 × -2) = 15 เมตร\n• พื้นที่สูงสุด A(15) = 15 × (60 - 30) = 15 × 30 = 450 ตารางเมตร'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'สถิติและการวิเคราะห์ข้อมูล',
+            prompt: 'ในการสอบวิชาคณิตศาสตร์ คะแนนสอบมีการแจกแจงปกติ โดยมีค่าเฉลี่ยเลขคณิตเท่ากับ 65 คะแนน และส่วนเบี่ยงเบนมาตรฐานเท่ากับ 5 คะแนน ถ้านักเรียนคนหนึ่งสอบได้ 75 คะแนน ค่ามาตรฐาน (z-score) ของนักเรียนคนนี้ตรงกับข้อใด?',
+            choices: ['1.0', '1.5', '2.0', '2.5'],
+            correctIndex: 2,
+            solution: 'ใช้สูตรค่ามาตรฐาน z = (x - μ) / σ\n• แทนค่า x = 75, μ = 65, σ = 5\n• z = (75 - 65) / 5 = 10 / 5 = 2.0'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'ลำดับและอนุกรมประยุกต์',
+            prompt: 'นาย ก ฝากเงินเข้าบัญชีออมทรัพย์ทุกต้นปี ปีละ 10,000 บาท โดยธนาคารคิดดอกเบี้ยทบต้นในอัตราร้อยละ 2 ต่อปี เมื่อสิ้นปีที่ 3 นาย ก จะมีเงินรวมในบัญชีเท่ากับข้อใด?',
+            choices: ['10,000[(1.02)³ - 1] / 0.02', '10,200[(1.02)³ - 1] / 0.02', '10,000(1.02)³', '30,000(1.02)³'],
+            correctIndex: 1,
+            solution: 'การฝากเงินต้นงวด (ต้นปี) อัตราดอกเบี้ย r = 0.02 จำนวน n = 3 ปี:\n• เงินก้อนปีที่ 1 ได้ดอกเบี้ย 3 ปี = 10,000(1.02)³\n• เงินก้อนปีที่ 2 ได้ดอกเบี้ย 2 ปี = 10,000(1.02)²\n• เงินก้อนปีที่ 3 ได้ดอกเบี้ย 1 ปี = 10,000(1.02)¹\n• ผลรวมอนุกรมเรขาคณิตที่มี a₁ = 10,000(1.02) = 10,200 และ r = 1.02 คือ 10,200[(1.02)³ - 1] / 0.02'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ความน่าจะเป็น',
+            prompt: 'จากการสำรวจนักเรียนชั้น ม.6 จำนวน 100 คน พบว่า 60 คนชอบวิชาคณิตศาสตร์ 50 คนชอบวิชาภาษาอังกฤษ และ 20 คนชอบทั้งสองวิชา หากสุ่มเลือกนักเรียนมา 1 คน ความน่าจะเป็นที่นักเรียนคนนี้จะไม่ชอบทั้งสองวิชาเท่ากับเท่าใด?',
+            choices: ['0.10', '0.20', '0.30', '0.40'],
+            correctIndex: 0,
+            solution: 'ใช้สูตรเซต n(A ∪ B) = n(A) + n(B) - n(A ∩ B)\n• n(คณิต ∪ อังกฤษ) = 60 + 50 - 20 = 90 คน\n• จำนวนนักเรียนที่ไม่ชอบทั้งสองวิชา = 100 - 90 = 10 คน\n• ความน่าจะเป็น = 10 / 100 = 0.10'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'เลขยกกำลังและลอการิทึม',
+            prompt: 'กำหนดให้ log₁₀ 2 ≈ 0.301 และ log₁₀ 3 ≈ 0.477 ค่าของ log₁₀ 18 มีค่าประมาณเท่าใด?',
+            choices: ['1.079', '1.255', '1.380', '1.556'],
+            correctIndex: 1,
+            solution: 'แยกตัวประกอบ 18 = 2 × 3²\n• log₁₀ 18 = log₁₀ (2 × 3²) = log₁₀ 2 + 2 log₁₀ 3\n• แทนค่า ≈ 0.301 + 2(0.477) = 0.301 + 0.954 = 1.255'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ฟังก์ชันและกราฟ',
+            prompt: 'ค่าบริการจอดรถของห้างสรรพสินค้าแห่งหนึ่งคิดดังนี้: จอดฟรี 2 ชั่วโมงแรก ชั่วโมงที่ 3 ถึง 5 คิดชั่วโมงละ 20 บาท และตั้งแต่ชั่วโมงที่ 6 เป็นต้นไปคิดชั่วโมงละ 50 บาท (เศษของชั่วโมงคิดเป็น 1 ชั่วโมง) หากจอดรถนาน 6 ชั่วโมง 15 นาที ต้องจ่ายค่าจอดรถกี่บาท?',
+            choices: ['110 บาท', '130 บาท', '160 บาท', '180 บาท'],
+            correctIndex: 2,
+            solution: 'จอดรถ 6 ชั่วโมง 15 นาที ปัดเศษชั่วโมงขึ้นเป็น 7 ชั่วโมง:\n• ชั่วโมงที่ 1–2: ฟรี (0 บาท)\n• ชั่วโมงที่ 3–5 (รวม 3 ชั่วโมง): 3 × 20 = 60 บาท\n• ชั่วโมงที่ 6–7 (รวม 2 ชั่วโมง): 2 × 50 = 100 บาท\n• รวมค่าจอดรถทั้งหมด = 0 + 60 + 100 = 160 บาท'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'สถิติและการวิเคราะห์ข้อมูล',
+            prompt: 'ร้านค้าแห่งหนึ่งมีพนักงาน 4 คน เงินเดือนเฉลี่ยเท่ากับ 18,000 บาท ต่อมารับพนักงานใหม่เพิ่มอีก 1 คน ทำให้เงินเดือนเฉลี่ยของพนักงานทั้ง 5 คนลดลงเหลือ 17,200 บาท พนักงานใหม่ได้รับเงินเดือนกี่บาท?',
+            choices: ['13,500 บาท', '14,000 บาท', '14,500 บาท', '15,000 บาท'],
+            correctIndex: 1,
+            solution: 'ผลรวมเงินเดือนพนักงานเดิม 4 คน = 4 × 18,000 = 72,000 บาท\n• ผลรวมเงินเดือนพนักงานทั้ง 5 คน = 5 × 17,200 = 86,000 บาท\n• เงินเดือนพนักงานใหม่ = 86,000 - 72,000 = 14,000 บาท'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'เรขาคณิตวิเคราะห์และเวกเตอร์',
+            prompt: 'วงกลมวงหนึ่งมีสมการ (x - 3)² + (y + 4)² = 25 จุดศูนย์กลางและรัศมีของวงกลมนี้ตรงกับข้อใด?',
+            choices: ['จุดศูนย์กลาง (3, -4) รัศมี 5 หน่วย', 'จุดศูนย์กลาง (-3, 4) รัศมี 5 หน่วย', 'จุดศูนย์กลาง (3, -4) รัศมี 25 หน่วย', 'จุดศูนย์กลาง (-3, 4) รัศมี 25 หน่วย'],
+            correctIndex: 0,
+            solution: 'เทียบกับสมการมาตรฐานของวงกลม (x - h)² + (y - k)² = r²\n• จะได้ h = 3, k = -4 ดังนั้นจุดศูนย์กลางคือ (3, -4)\n• และ r² = 25 ⇒ รัศมี r = 5 หน่วย'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ความน่าจะเป็น',
+            prompt: 'ต้องการสร้างรหัสผ่าน 4 หลักจากเลขโดด 1, 2, 3, 4, 5 โดยห้ามใช้เลขซ้ำกัน และรหัสผ่านต้องเป็นจำนวนคู่ จะสร้างรหัสผ่านที่แตกต่างกันได้ทั้งหมดกี่รหัส?',
+            choices: ['24 รหัส', '36 รหัส', '48 รหัส', '60 รหัส'],
+            correctIndex: 2,
+            solution: 'พิจารณาหลักหน่วยก่อนเพื่อให้เป็นจำนวนคู่: เลือกได้จาก {2, 4} = 2 วิธี\n• หลักพัน เลือกจากเลขที่เหลือ 4 ตัว = 4 วิธี\n• หลักร้อย เลือกได้ 3 วิธี และหลักสิบ เลือกได้ 2 วิธี\n• จำนวนรหัสทั้งหมด = 2 × 4 × 3 × 2 = 48 รหัส'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'ลำดับและอนุกรมประยุกต์',
+            prompt: 'ลูกบอลยางลูกหนึ่งถูกปล่อยจากที่สูง 16 เมตร เมื่อตกกระทบพื้นจะกระดอนขึ้นไปได้สูงเป็น 3/4 ของความสูงเดิมทุกครั้ง ระยะทางในแนวดิ่งทั้งหมดที่ลูกบอลเคลื่อนที่ได้ตั้งแต่ปล่อยจนกระทั่งหยุดนิ่งเท่ากับกี่เมตร?',
+            choices: ['64 เมตร', '96 เมตร', '112 เมตร', '128 เมตร'],
+            correctIndex: 2,
+            solution: 'ระยะทางขาลงครั้งแรก = 16 เมตร\n• ระยะทางกระดอนขึ้นและตกกลับลงมาในแต่ละรอบเป็นอนุกรมเรขาคณิตอนันต์: 2 × [12 + 9 + 6.75 + ...]\n• S_∞ (ขาขึ้น) = a₁ / (1 - r) = 12 / (1 - 3/4) = 12 / (1/4) = 48 เมตร\n• ระยะทางทั้งหมด = ขาลงครั้งแรก + 2(ขาขึ้น) = 16 + 2(48) = 16 + 96 = 112 เมตร'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'ฟังก์ชันและกราฟ',
+            prompt: 'กำหนดให้ f(x) = 2x + 3 และ g(x) = x² - 1 ค่าของ (f ∘ g)(2) มีค่าเท่ากับข้อใด?',
+            choices: ['7', '9', '11', '48'],
+            correctIndex: 1,
+            solution: 'หาค่า g(2) ก่อน: g(2) = 2² - 1 = 4 - 1 = 3\n• นำไปแทนใน f(x): (f ∘ g)(2) = f(g(2)) = f(3) = 2(3) + 3 = 9'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'สถิติและการวิเคราะห์ข้อมูล',
+            prompt: 'ข้อมูลชุดหนึ่งมี 10 จำนวน ถ้าเพิ่มค่าของข้อมูลทุกตัวขึ้นอีกตัวละ 5 หน่วย ข้อความใดต่อไปนี้กล่าวถูกต้อง?',
+            choices: ['ค่าเฉลี่ยเลขคณิตเพิ่มขึ้น 5 และส่วนเบี่ยงเบนมาตรฐานเพิ่มขึ้น 5', 'ค่าเฉลี่ยเลขคณิตเพิ่มขึ้น 5 และส่วนเบี่ยงเบนมาตรฐานเท่าเดิม', 'ค่าเฉลี่ยเลขคณิตเท่าเดิม และส่วนเบี่ยงเบนมาตรฐานเพิ่มขึ้น 5', 'ค่าเฉลี่ยเลขคณิตเพิ่มขึ้น 50 และส่วนเบี่ยงเบนมาตรฐานเท่าเดิม'],
+            correctIndex: 1,
+            solution: 'สมบัติการวัดค่ากลางและการกระจายของข้อมูล:\n• เมื่อบวกค่าคงตัว c เข้าไปในข้อมูลทุกตัว ค่าเฉลี่ยเลขคณิต (รวมถึงมัธยฐานและฐานนิยม) จะเพิ่มขึ้นเท่ากับ c (เพิ่มขึ้น 5)\n• แต่ระยะห่างระหว่างข้อมูลแต่ละตัวไม่เปลี่ยนแปลง ดังนั้น ส่วนเบี่ยงเบนมาตรฐาน (SD) และพิสัย จะมีค่าเท่าเดิม'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'เรขาคณิตวิเคราะห์และเวกเตอร์',
+            prompt: 'กำหนดเวกเตอร์ u = 3i - 4j และ v = 2i + kj หากเวกเตอร์ u ตั้งฉากกับเวกเตอร์ v แล้วค่าของ k เท่ากับเท่าใด?',
+            choices: ['-3/2', '3/2', '6', '-6'],
+            correctIndex: 1,
+            solution: 'เวกเตอร์สองเวกเตอร์ตั้งฉากกันเมื่อผลคูณเชิงสเกลาร์ (Dot product) เท่ากับ 0:\n• u · v = (3)(2) + (-4)(k) = 0\n• 6 - 4k = 0 ⇒ 4k = 6 ⇒ k = 6/4 = 3/2'
+          }
+        ]
+      },
+      {
+        id: 'eng',
+        code: 'NETSAT 102',
+        name: 'ความฉลาดรู้ทั่วไปด้านภาษาอังกฤษ',
+        shortName: 'ภาษาอังกฤษ (English)',
+        subtitle: 'วัดสมรรถนะการสื่อสารในสถานการณ์จริง การอ่านจับใจความเชิงลึก และการวิเคราะห์โครงสร้างภาษา',
+        icon: 'languages',
+        color: 'from-sky-500 to-cyan-600',
+        badgeBg: 'bg-sky-50 text-sky-700 border-sky-200',
+        iconBg: 'bg-sky-100 text-sky-600',
+        recommendedTime: '40 นาที',
+        trendSummary: 'เน้นการอ่านบทความร่วมสมัย (เทคโนโลยีสิ่งแวดล้อม สุขภาพจิต เศรษฐกิจดิจิทัล) เพื่อหา Tone, Purpose และ Inference รวมถึงบทสนทนาเชิงสังคมและคำศัพท์ในบริบท (Context Clues) มากกว่าการท่องจำกฎไวยากรณ์ล้วนๆ',
+        topics: ['Situational Dialogues', 'Contextual Vocabulary', 'Grammar & Sentence Structure', 'Reading Comprehension & Inference'],
+        questions: [
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'Situational Dialogues',
+            prompt: 'Situation: Napat accidentally spilled coffee on his classmate’s notebook.\nNapat: "Oh no! I’m terribly sorry about your notebook. Let me get some tissues and buy you a new one."\nClassmate: "____________________. It’s just an old scratch pad anyway."',
+            choices: ['You should be more careful next time.', 'Never mind, don’t worry about it.', 'That’s very kind of you to ask.', 'I couldn’t agree with you more.'],
+            correctIndex: 1,
+            solution: 'เพื่อนร่วมชั้นพูดต่อว่า "It’s just an old scratch pad anyway." (มันก็แค่สมุดทดเก่าๆ เล่มหนึ่งเอง) แสดงว่าไม่ถือโทษและต้องการปลอบใจไม่ให้กังวล\n• "Never mind, don’t worry about it." (ไม่เป็นไร อย่ากังวลไปเลย) เหมาะสมที่สุด'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'Grammar & Sentence Structure',
+            prompt: 'Had the emergency medical team arrived at the remote village ten minutes later, the patient ____________.',
+            choices: ['will not survive', 'would not survive', 'would not have survived', 'had not survived'],
+            correctIndex: 2,
+            solution: 'เป็น If-Clause แบบที่ 3 ที่ละ If และสลับ Had ขึ้นต้น (Inversion: Had + S + V.3)\n• ประโยคหลัก (Main Clause) ต้องใช้โครงสร้าง S + would/could/might + have + V.3\n• คำตอบที่ถูกต้องคือ "would not have survived"'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'Contextual Vocabulary',
+            prompt: 'To combat urban heat islands, city planners are implementing ____________ architecture, such as vertical forests and rooftop gardens, to naturally lower surrounding temperatures.',
+            choices: ['sustainable', 'negligible', 'controversial', 'temporary'],
+            correctIndex: 0,
+            solution: 'บริบทกล่าวถึงการออกแบบสถาปัตยกรรมเพื่อลดอุณหภูมิเมืองอย่างเป็นธรรมชาติ เช่น ป่าแนวตั้งและสวนบนดาดฟ้า\n• sustainable (adj.) = ที่ยั่งยืน เป็นมิตรต่อสิ่งแวดล้อม ตรงกับบริบทมากที่สุด'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'Reading Comprehension & Inference',
+            prompt: 'Passage: "Unlike traditional plastics derived from fossil fuels, bioplastics are produced from renewable biomass sources such as corn starch or sugarcane. However, critics point out that many bioplastics still require industrial composting facilities to break down effectively and may not degrade in ordinary home compost bins."\n\nWhat can be inferred from the passage?',
+            choices: ['Bioplastics decompose faster than food waste in any environment.', 'Fossil fuels are required to produce corn starch bioplastics.', 'Not all bioplastics can easily biodegrade in household conditions.', 'Industrial composting facilities are being replaced by home bins.'],
+            correctIndex: 2,
+            solution: 'ประโยคที่สองระบุว่าพลาสติกชีวภาพจำนวนมากยังต้องอาศัยโรงหมักปุ๋ยระดับอุตสาหกรรมจึงจะย่อยสลายได้อย่างมีประสิทธิภาพ และอาจไม่ย่อยสลายในถังหมักตามบ้านทั่วไป\n• สอดคล้องกับข้อ ค. ที่สรุปว่า ไม่ใช่พลาสติกชีวภาพทุกชนิดจะย่อยสลายได้ง่ายในสภาพแวดล้อมตามบ้านเรือน'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'Grammar & Sentence Structure',
+            prompt: 'Neither the research advisor nor the graduate students ____________ aware of the sudden change in the conference schedule.',
+            choices: ['was', 'were', 'has been', 'is'],
+            correctIndex: 1,
+            solution: 'โครงสร้าง "Neither A nor B" กริยาผันตามประธานตัวหลัง (the graduate students) ซึ่งเป็นพหูพจน์ จึงใช้ "were"'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'Situational Dialogues',
+            prompt: 'Situation: During a group presentation, Pim notices that her teammate is nervous and forgets what to say next. Pim steps in smoothly and says:\n"____________________, let me elaborate on the data chart we gathered last week."',
+            choices: ['To cut a long story short', 'Building on what my partner just mentioned', 'On the contrary', 'Regardless of the consequence'],
+            correctIndex: 1,
+            solution: 'พิมต้องการช่วยพูดต่ออย่างราบรื่นเพื่อไม่ให้เพื่อนเสียหน้า\n• "Building on what my partner just mentioned" (ต่อยอดจากสิ่งที่เพื่อนร่วมทีมเพิ่งกล่าวไป) เป็นการรับช่วงต่ออย่างมืออาชีพและสุภาพที่สุด'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'Contextual Vocabulary',
+            prompt: 'The new smartphone update is designed to ____________ battery consumption by automatically closing background applications that have been inactive for over an hour.',
+            choices: ['exacerbate', 'minimize', 'fluctuate', 'proliferate'],
+            correctIndex: 1,
+            solution: 'การปิดแอปพลิเคชันเบื้องหลังที่ไม่ได้ใช้งานโดยอัตโนมัติมีจุดประสงค์เพื่อ "ลด" การใช้พลังงานแบตเตอรี่\n• minimize (v.) = ลดให้น้อยที่สุด (ตรงข้ามกับ exacerbate = ทำให้แย่ลง)'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'Grammar & Sentence Structure',
+            prompt: 'The new renewable energy policy, ____________ was approved by the ministry last month, aims to reduce carbon emissions by 30 percent.',
+            choices: ['that', 'which', 'where', 'whose'],
+            correctIndex: 1,
+            solution: 'ประโยคขยายที่ไม่เจาะจง (Non-defining Relative Clause) ซึ่งมีเครื่องหมายจุลภาค (comma) คั่นหน้าและหลัง และขยายคำนามสิ่งของ ("policy") ต้องใช้ "which" เท่านั้น (ห้ามใช้ that หลัง comma)'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'Reading Comprehension & Inference',
+            prompt: 'Passage: "A recent longitudinal study tracking 5,000 office workers revealed that taking a five-minute screen break every hour significantly reduced eye strain and improved afternoon productivity, whereas working continuously for four hours led to a sharp decline in concentration."\n\nWhat is the main purpose of this passage?',
+            choices: ['To discourage people from using computers at work.', 'To highlight the cognitive and physical benefits of regular short breaks.', 'To compare different brands of office monitors.', 'To argue that office workers should work only four hours a day.'],
+            correctIndex: 1,
+            solution: 'บทความนำเสนอผลวิจัยว่าการพักสายตา 5 นาทีทุกชั่วโมงช่วยลดอาการล้าของดวงตาและเพิ่มประสิทธิภาพการทำงานช่วงบ่าย\n• จุดประสงค์หลักคือ เพื่อชี้ให้เห็นประโยชน์ทั้งทางร่างกายและสมาธิจากการพักช่วงสั้นๆ อย่างสม่ำเสมอ (ข้อ ข.)'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'Contextual Vocabulary',
+            prompt: 'Despite facing ____________ criticism from skeptical investors, the young entrepreneur remained confident in her clean-water startup.',
+            choices: ['relentless', 'harmonious', 'trivial', 'lenient'],
+            correctIndex: 0,
+            solution: 'คำเชื่อม "Despite" แสดงความขัดแย้ง: แม้จะต้องเผชิญกับคำวิจารณ์อย่าง "ไม่ลดละ/รุนแรง" จากนักลงทุนที่กังขา แต่เธอก็ยังคงมั่นใจ\n• relentless (adj.) = อย่างไม่หยุดยั้ง ไม่ลดละ'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'Grammar & Sentence Structure',
+            prompt: 'By the time the international delegates arrive in Khon Kaen tomorrow afternoon, the organizing committee ____________ all the exhibition booths.',
+            choices: ['will set up', 'will have set up', 'has set up', 'would set up'],
+            correctIndex: 1,
+            solution: 'สำนวน "By the time + Present Simple (arrive)" บอกจุดเวลาในอนาคตที่เหตุการณ์อีกอย่างหนึ่งจะเสร็จสมบูรณ์ก่อนหน้านั้น\n• ต้องใช้ Future Perfect Tense: will + have + V.3 ("will have set up")'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'Situational Dialogues',
+            prompt: 'Customer: "Excuse me, I ordered the grilled salmon, but this looks like fried chicken."\nWaiter: "____________________. Let me take this back to the kitchen and bring you the right dish right away."',
+            choices: ['It’s not my fault; the kitchen is busy.', 'I sincerely apologize for the mix-up.', 'Are you sure you didn’t order chicken?', 'You can just eat this one instead.'],
+            correctIndex: 1,
+            solution: 'พนักงานเสิร์ฟนำอาหารมาผิดจาน คำตอบที่เป็นมืออาชีพและสุภาพที่สุดคือการขอโทษอย่างจริงใจในความผิดพลาด ("I sincerely apologize for the mix-up.")'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'Reading Comprehension & Inference',
+            prompt: 'Passage: "While vertical farming allows crops to be grown indoors year-round using 95% less water than conventional agriculture, its high initial setup costs and heavy reliance on artificial LED lighting currently limit its profitability mostly to leafy greens and herbs."\n\nAccording to the passage, what is a major limitation of vertical farming?',
+            choices: ['It consumes more water than traditional farming.', 'It cannot operate during the winter season.', 'High energy and startup expenses restrict the variety of profitable crops.', 'Leafy greens cannot grow under artificial LED lighting.'],
+            correctIndex: 2,
+            solution: 'บทความระบุว่าต้นทุนเริ่มต้นที่สูงและการพึ่งพาไฟ LED จำนวนมาก ทำให้ความคุ้มค่าทางเศรษฐกิจจำกัดอยู่แค่ผักใบเขียวและสมุนไพร (ตรงกับข้อ ค.)'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'Grammar & Sentence Structure',
+            prompt: 'The university board recommended that every incoming freshman ____________ an orientation workshop on digital literacy.',
+            choices: ['attends', 'attend', 'attended', 'attending'],
+            correctIndex: 1,
+            solution: 'โครงสร้าง Subjunctive Mood หลังคำกริยาแนะนำ/สั่ง (recommend, suggest, insist, require) + that + S + V.infinitive (กริยาไม่ผันรูปไม่เติม s/ed)\n• แม้ประธานคือ "every incoming freshman" (เอกพจน์) กริยาต้องใช้รูปเดิมคือ "attend"'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'Contextual Vocabulary',
+            prompt: 'Before publishing any scientific article, independent experts must ____________ the methodology and findings to ensure accuracy and reliability.',
+            choices: ['fabricate', 'scrutinize', 'overlook', 'postpone'],
+            correctIndex: 1,
+            solution: 'ก่อนตีพิมพ์บทความทางวิทยาศาสตร์ ผู้เชี่ยวชาญอิสระต้อง "ตรวจสอบอย่างละเอียดถี่ถ้วน" เพื่อรับรองความถูกต้อง\n• scrutinize (v.) = ตรวจสอบอย่างพินิจพิเคราะห์'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'Situational Dialogues',
+            prompt: 'Student: "Professor, could you clarify the deadline for the literature review assignment?"\nProfessor: "____________________. It’s due this Friday at 5:00 PM via the online portal."',
+            choices: ['Certainly, I’d be glad to.', 'I don’t think that’s necessary.', 'You should have asked yesterday.', 'Never mind about the assignment.'],
+            correctIndex: 0,
+            solution: 'อาจารย์ตอบรับคำขอให้ชี้แจงกำหนดส่งงานอย่างเต็มใจ ("Certainly, I’d be glad to.") แล้วจึงแจ้งวันและเวลาส่งงาน'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'Grammar & Sentence Structure',
+            prompt: '____________ by the breathtaking view from the mountain summit, the hikers paused to take photographs before descending.',
+            choices: ['Captivating', 'Captivated', 'Having captivated', 'To captivate'],
+            correctIndex: 1,
+            solution: 'Participle Clause ลดรูปประโยค Passive Voice: นักเดินป่า "รู้สึกประทับใจ/ถูกดึงดูด" โดยทิวทัศน์ (The hikers were captivated by...)\n• ประธานถูกกระทำจึงใช้ Past Participle (V.3) คือ "Captivated"'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'Reading Comprehension & Inference',
+            prompt: 'Passage: "Digital minimalism is not about rejecting technology altogether; rather, it is a philosophy that encourages individuals to be intentional about which digital tools add genuine value to their lives and to eliminate the rest."\n\nWhich statement best summarizes digital minimalism?',
+            choices: ['Completely abandoning smartphones and social media.', 'Selectively using technology that truly enriches one’s life.', 'Buying only the cheapest electronic devices available.', 'Spending equal time on all digital platforms.'],
+            correctIndex: 1,
+            solution: 'บทความอธิบายว่า Digital minimalism ไม่ใช่การปฏิเสธเทคโนโลยีทั้งหมด แต่คือการเลือกใช้อย่างตั้งใจเฉพาะเครื่องมือที่สร้างคุณค่าแท้จริงให้ชีวิต (ตรงกับข้อ ข.)'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'Contextual Vocabulary',
+            prompt: 'Because the instructions were written in overly technical jargon, many first-time users found the manual ____________.',
+            choices: ['perplexing', 'lucid', 'concise', 'intuitive'],
+            correctIndex: 0,
+            solution: 'เนื่องจากคู่มือเขียนด้วยศัพท์เฉพาะทางที่ยากเกินไป ผู้ใช้มือใหม่จึงรู้สึก "สับสน/งุนงง"\n• perplexing (adj.) = ที่ทำให้งุนงง สับสน (ตรงข้ามกับ lucid = ชัดเจนเข้าใจง่าย)'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'Grammar & Sentence Structure',
+            prompt: 'The more frequently students practice active recall techniques, ____________ they retain complex information during exams.',
+            choices: ['the better', 'the best', 'better than', 'as good as'],
+            correctIndex: 0,
+            solution: 'โครงสร้างเปรียบเทียบคู่ขนาน (Double Comparative): "The + ขั้นกว่า ..., the + ขั้นกว่า ..."\n• "The more frequently ..., the better ..." (ยิ่งฝึกบ่อยเท่าไร ก็ยิ่งจดจำได้ดีขึ้นเท่านั้น)'
+          }
+        ]
+      },
+      {
+        id: 'thai',
+        code: 'NETSAT 101',
+        name: 'ความฉลาดรู้ทั่วไปด้านภาษาไทย',
+        shortName: 'ภาษาไทย (Thai Language)',
+        subtitle: 'วัดสมรรถนะการอ่านเชิงวิเคราะห์ การตีความสาร การใช้ภาษาให้ถูกต้อง และตรรกะทางภาษา',
+        icon: 'book-open-text',
+        color: 'from-amber-500 to-orange-600',
+        badgeBg: 'bg-amber-50 text-amber-800 border-amber-200',
+        iconBg: 'bg-amber-100 text-amber-700',
+        recommendedTime: '35 นาที',
+        trendSummary: 'เน้นทักษะการอ่านจับใจความสำคัญ การสรุปความจากบทความกึ่งวิชาการ การวิเคราะห์โครงสร้างเหตุผล (ข้อสนับสนุน-ข้อสรุป) การอนุมานเจตนาของผู้เขียน และการพิจารณาความบกพร่องของประโยคในสื่อร่วมสมัย',
+        topics: ['การอ่านจับใจความสำคัญ', 'การวิเคราะห์โครงสร้างเหตุผล', 'การใช้คำและสำนวนความหมายโดยนัย', 'ประโยคบกพร่องและระดับภาษา', 'การอนุมานและเจตนาผู้เขียน'],
+        questions: [
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'การอ่านจับใจความสำคัญ',
+            prompt: 'อ่านข้อความต่อไปนี้แล้วตอบคำถาม\n"การนอนหลับไม่เพียงพอไม่ได้ส่งผลกระทบเพียงแค่ความง่วงซึมในวันรุ่งขึ้น แต่ยังขัดขวางกระบวนการจัดเก็บความทรงจำระยะยาวของสมอง และลดประสิทธิภาพการทำงานของระบบภูมิคุ้มกัน ดังนั้น การจัดสรรเวลานอนให้มีคุณภาพจึงเป็นการลงทุนด้านสุขภาพที่คุ้มค่าที่สุด"\n\nข้อใดคือสาระสำคัญของข้อความข้างต้น?',
+            choices: [
+              'ความง่วงซึมในตอนกลางวันเกิดจากการนอนหลับไม่เพียงพอ',
+              'สมองจะจัดเก็บความทรงจำได้เฉพาะในช่วงเวลาที่หลับสนิทเท่านั้น',
+              'การนอนหลับอย่างมีคุณภาพมีความสำคัญอย่างยิ่งต่อสมองและสุขภาพ',
+              'ระบบภูมิคุ้มกันจะทำงานลดลงหากไม่จัดสรรเวลาออกกำลังกาย'
+            ],
+            correctIndex: 2,
+            solution: 'ประโยคท้ายย่อหน้าขึ้นต้นด้วยคำสรุป "ดังนั้น การจัดสรรเวลานอนให้มีคุณภาพจึงเป็นการลงทุนด้านสุขภาพที่คุ้มค่าที่สุด" โดยประโยคต้นเป็นการขยายเหตุผลด้านสมองและภูมิคุ้มกัน ข้อ ค. จึงครอบคลุมสาระสำคัญที่สุด'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ประโยคบกพร่องและระดับภาษา',
+            prompt: 'ข้อใดใช้ภาษาได้ถูกต้องตามหลักไวยากรณ์ กระชับ และไม่กำกวม?',
+            choices: [
+              'คุณหมอได้ทำการผ่าตัดคนไข้ที่ห้องฉุกเฉินเมื่อคืนนี้',
+              'นักศึกษาทุกคนต่างก็พากันทยอยเดินเข้าหอประชุมอย่างเป็นระเบียบ',
+              'บริษัทขอสงวนสิทธิ์ในการเปลี่ยนแปลงเงื่อนไขโดยมิต้องแจ้งให้ทราบล่วงหน้า',
+              'เขาเป็นคนที่มีความสามารถสูงมากจนไม่มีใครสามารถเทียบเทียมได้เลย'
+            ],
+            correctIndex: 2,
+            solution: '• ข้อ ก. ฟุ่มเฟือยคำว่า "ทำการ"\n• ข้อ ข. ใช้คำซ้ำซ้อน ("ต่างก็" กับ "พากัน")\n• ข้อ ง. ขยายความซ้ำซ้อน\n• ข้อ ค. ใช้ภาษาแบบแผนได้ถูกต้อง ชัดเจน และกระชับ'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'การวิเคราะห์โครงสร้างเหตุผล',
+            prompt: '"เนื่องจากช่วงสัปดาห์ที่ผ่านมา มีฝนตกหนักต่อเนื่องในพื้นที่ต้นน้ำ ส่งผลให้ระดับน้ำในเขื่อนหลักเพิ่มสูงขึ้นอย่างรวดเร็วจนเกือบเต็มความจุ กรมชลประทานจึงจำเป็นต้องระบายน้ำออกบางส่วนเพื่อรักษาความมั่นคงของตัวเขื่อน"\n\nข้อใดกล่าวถึงโครงสร้างเหตุผลของข้อความนี้ได้ถูกต้อง?',
+            choices: [
+              'เป็นการแสดงเหตุผลจากผลไปหาเหตุ',
+              'ข้อสรุปคือการที่กรมชลประทานต้องระบายน้ำออกจากเขื่อน',
+              'ระดับน้ำในเขื่อนที่สูงขึ้นเป็นสาเหตุหลักของฝนตกหนัก',
+              'ข้อความนี้เป็นเพียงการพรรณนาบรรยากาศ ไม่มีส่วนของเหตุและผล'
+            ],
+            correctIndex: 1,
+            solution: 'ลำดับเหตุผลคือ: ฝนตกหนัก (เหตุ 1) → น้ำในเขื่อนเกือบเต็มความจุ (เหตุ 2) → กรมชลประทานจึงต้องระบายน้ำออกบางส่วน (ผล/ข้อสรุปหลังคำว่า "จึง")'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'การใช้คำและสำนวนความหมายโดยนัย',
+            prompt: 'สำนวนหรือคำในข้อใดมีความหมายโดยนัยแตกต่างจากพวก?',
+            choices: ['ดาวรุ่งพุ่งแรง', 'คลื่นลูกใหม่', 'เสือซ่อนเล็บ', 'หน้าใหม่ไฟแรง'],
+            correctIndex: 2,
+            solution: 'ดาวรุ่งพุ่งแรง, คลื่นลูกใหม่ และหน้าใหม่ไฟแรง ล้วนหมายถึงคนรุ่นใหม่ที่เพิ่งก้าวขึ้นมาและกำลังมาแรง ส่วน "เสือซ่อนเล็บ" หมายถึงผู้ที่มีความสามารถเก่งกาจแต่แสร้งทำเป็นไม่เก่งหรือไม่แสดงออก'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'การอนุมานและเจตนาผู้เขียน',
+            prompt: 'เจตนาของผู้เขียนข้อความต่อไปนี้คือข้อใด?\n"พลาสติกใช้ครั้งเดียวทิ้งอาจมอบความสะดวกสบายให้เราเพียงไม่กี่นาที แต่กลับทิ้งภาระการย่อยสลายไว้ให้โลกนานนับร้อยปี ถึงเวลาแล้วหรือยังที่เราจะพกถุงผ้าและกระบอกน้ำส่วนตัวติดตัวให้เป็นนิสัย"',
+            choices: [
+              'ตำหนิผู้ผลิตบรรจุภัณฑ์พลาสติก',
+              'อธิบายขั้นตอนการย่อยสลายของพลาสติก',
+              'โน้มน้าวใจให้ผู้อ่านลดการใช้พลาสติกแบบใช้ครั้งเดียวทิ้ง',
+              'เปรียบเทียบราคาของถุงผ้ากับถุงพลาสติก'
+            ],
+            correctIndex: 2,
+            solution: 'การใช้คำถามเชิงวาทศิลป์ปิดท้าย ("ถึงเวลาแล้วหรือยังที่เราจะ...") มีเจตนาเชิญชวนและโน้มน้าวใจให้ผู้อ่านปรับเปลี่ยนพฤติกรรมลดการใช้พลาสติก'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ประโยคบกพร่องและระดับภาษา',
+            prompt: 'ประโยคในข้อใดมีความหมายกำกวม (ตีความได้มากกว่า 1 ความหมาย)?',
+            choices: [
+              'ตำรวจจับผู้ร้ายที่ขโมยรถจักรยานยนต์ได้เมื่อเช้านี้',
+              'คุณแม่ซื้อผลไม้สดจากตลาดนัดมาฝากลูกๆ ทุกคน',
+              'นักเรียนชั้นมัธยมศึกษาปีที่ 6 เข้าสอบวัดสมรรถนะอย่างพร้อมเพรียง',
+              'ห้องสมุดมหาวิทยาลัยเปิดให้บริการตลอด 24 ชั่วโมงในช่วงสอบ'
+            ],
+            correctIndex: 0,
+            solution: 'ข้อ ก. กำกวมเพราะส่วนขยาย "ได้เมื่อเช้านี้" อาจขยาย "ตำรวจจับ...ได้เมื่อเช้านี้" หรือขยาย "ผู้ร้ายที่ขโมยรถ...ได้เมื่อเช้านี้" ก็ได้'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'การใช้คำและสำนวนความหมายโดยนัย',
+            prompt: 'ข้อใดใช้คำตรงตามความหมาย (ไม่ใช้คำผิดความหมาย)?',
+            choices: [
+              'โครงการนี้ประสบความล้มเหลวอย่างสิ้นเชิงเพราะขาดการวางแผนที่ดี',
+              'เขาเป็นคนมีทิฐิมานะสูง จึงขยันหมั่นเพียรอ่านหนังสือจนสอบติดแพทย์',
+              'นักกีฬาทีมชาติไทยต่างพากันซ้อมอย่างหนักเพื่อหวังคว้าชัยชนะ',
+              'ผลกระทบจากภัยแล้งทำให้เกษตรกรได้รับอานิสงส์อย่างถ้วนหน้า'
+            ],
+            correctIndex: 0,
+            solution: '• ข้อ ข. ผิดความหมาย ("ทิฐิมานะ" หมายถึงความถือตัวดื้อรั้น ไม่ใช่ความขยัน)\n• ข้อ ค. ฟุ่มเฟือย ("ต่างพากัน")\n• ข้อ ง. ผิดความหมาย ("อานิสงส์" ใช้กับผลดี ไม่ใช่ผลเสียจากภัยแล้ง)\n• ข้อ ก. ใช้คำได้ถูกต้อง'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'การอ่านจับใจความสำคัญ',
+            prompt: '"เศรษฐกิจหมุนเวียน (Circular Economy) แตกต่างจากระบบเศรษฐกิจแบบเส้นตรงที่เน้นการผลิต ใช้แล้วทิ้ง โดยเศรษฐกิจหมุนเวียนมุ่งออกแบบผลิตภัณฑ์ให้สามารถนำกลับมาใช้ซ้ำ ซ่อมแซม หรือแปรรูปเป็นวัตถุดิบใหม่ได้ไม่รู้จบ เพื่อลดปริมาณขยะและใช้ทรัพยากรให้เกิดประโยชน์สูงสุด"\n\nข้อใดกล่าวไม่สอดคล้องกับข้อความข้างต้น?',
+            choices: [
+              'เศรษฐกิจแบบเส้นตรงก่อให้เกิดปัญหาขยะจากการใช้แล้วทิ้ง',
+              'เศรษฐกิจหมุนเวียนให้ความสำคัญกับการออกแบบตั้งแต่ต้นทาง',
+              'การซ่อมแซมและนำกลับมาใช้ซ้ำเป็นแนวทางหนึ่งของเศรษฐกิจหมุนเวียน',
+              'เศรษฐกิจหมุนเวียนมุ่งเน้นการขุดเจาะทรัพยากรใหม่มาทดแทนของเดิม'
+            ],
+            correctIndex: 3,
+            solution: 'ข้อความระบุว่าเศรษฐกิจหมุนเวียนมุ่งใช้ทรัพยากรเดิมหมุนเวียนให้เกิดประโยชน์สูงสุด ไม่ได้เน้นการขุดเจาะทรัพยากรใหม่ ข้อ ง. จึงขัดแย้งกับบทความ'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'การวิเคราะห์โครงสร้างเหตุผล',
+            prompt: 'ข้อใดเป็นการแสดงเหตุผลที่สมเหตุสมผลและน่าเชื่อถือที่สุด?',
+            choices: [
+              'วันนี้ท้องฟ้ามืดครึ้มและมีลมกระโชกแรง ดังนั้นอีกสักครู่ฝนน่าจะตก',
+              'เขาสวมเสื้อสีแดงในวันสอบแล้วสอบผ่าน ดังนั้นเสื้อสีแดงจึงนำโชค',
+              'ดาราชื่อดังคนนั้นใช้ครีมยี่ห้อนี้ แสดงว่าครีมนี้รักษาสิวได้ทุกชนิด',
+              'เมื่อวานฉันเดินสะดุดบันได วันนี้จึงต้องเจอเรื่องโชคร้ายแน่นอน'
+            ],
+            correctIndex: 0,
+            solution: 'ข้อ ก. เป็นการอนุมานจากหลักฐานทางธรรมชาติที่สัมพันธ์กันจริง ส่วนข้อ ข., ค., ง. เป็นเหตุผลวิบัติ (ความเชื่อโชคลางและการอ้างบุคคล)'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ประโยคบกพร่องและระดับภาษา',
+            prompt: 'ข้อใดใช้ระดับภาษาเหมาะสมกับรายงานทางวิชาการมากที่สุด?',
+            choices: [
+              'งานวิจัยชิ้นนี้เจ๋งมากเพราะช่วยแก้ปัญหาน้ำเสียในชุมชนได้ชะงัด',
+              'คณะผู้วิจัยได้ทำการเก็บรวบรวมข้อมูลจากกลุ่มตัวอย่างจำนวน 200 ราย',
+              'ผลการศึกษาชี้ให้เห็นว่าปริมาณฝุ่นละอองขนาดเล็กมีความสัมพันธ์กับโรคระบบทางเดินหายใจ',
+              'ชาวบ้านในพื้นที่บ่นอุบว่าได้รับความเดือดร้อนจากกลิ่นเหม็นของโรงงาน'
+            ],
+            correctIndex: 2,
+            solution: 'ข้อ ค. ใช้ภาษาทางการ (ภาษาระดับวิชาการ) ได้สละสลวยและเป็นกลาง ส่วนข้อ ก. และ ง. มีภาษาปาก ("เจ๋ง", "ชะงัด", "บ่นอุบ") และข้อ ข. มีคำฟุ่มเฟือย ("ทำการ")'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'การอนุมานและเจตนาผู้เขียน',
+            prompt: '"แม้เทคโนโลยีปัญญาประดิษฐ์จะสามารถประมวลผลข้อมูลและสร้างสรรค์ผลงานได้รวดเร็วเพียงใด แต่สิ่งที่เครื่องจักรไม่อาจลอกเลียนแบบได้คือความเห็นอกเห็นใจและวิจารณญาณเชิงจริยธรรมของมนุษย์"\n\nข้อใดอนุมานได้จากข้อความนี้?',
+            choices: [
+              'ในอนาคตปัญญาประดิษฐ์จะเข้ามาแทนที่มนุษย์ในทุกอาชีพ',
+              'มนุษย์ยังคงมีคุณค่าและความจำเป็นในงานที่ต้องอาศัยความเข้าใจจิตใจและจริยธรรม',
+              'ปัญญาประดิษฐ์ไม่สามารถประมวลผลข้อมูลที่ซับซ้อนได้',
+              'จริยธรรมเป็นสิ่งที่สามารถเขียนโปรแกรมใส่ลงในเครื่องจักรได้สมบูรณ์'
+            ],
+            correctIndex: 1,
+            solution: 'ผู้เขียนชี้จุดแข็งเฉพาะตัวของมนุษย์ที่ AI เลียนแบบไม่ได้ (ความเห็นอกเห็นใจและจริยธรรม) จึงอนุมานได้ว่ามนุษย์ยังคงมีบทบาทสำคัญในมิติเหล่านี้ (ข้อ ข.)'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'การใช้คำและสำนวนความหมายโดยนัย',
+            prompt: 'ข้อใดใช้สำนวนไทยได้ตรงกับความหมายของสถานการณ์มากที่สุด?',
+            choices: [
+              'หัวหน้างานมอบหมายงานยากให้ลูกน้องทำ โดยคอยช่วยเหลืออยู่ห่างๆ เรียกว่า "จับเสือมือเปล่า"',
+              'เขารีบแก้ไขรอยรั่วเล็กๆ บนหลังคาก่อนที่พายุฝนจะมา เรียกว่า "กันไว้ดีกว่าแก้"',
+              'ทั้งสองฝ่ายต่างมีจุดอ่อนเหมือนกัน จึงไม่กล้าเปิดโปงกัน เรียกว่า "น้ำพึ่งเรือ เสือพึ่งป่า"',
+              'เธอพูดจาอ้อมค้อมไม่ยอมเข้าเรื่องเสียที เรียกว่า "ขวานผ่าซาก"'
+            ],
+            correctIndex: 1,
+            solution: '• ข้อ ข. ถูกต้อง ("กันไว้ดีกว่าแก้" = ป้องกันก่อนเกิดความเสียหาย)\n• ส่วน "จับเสือมือเปล่า" = หาผลประโยชน์โดยไม่ลงทุน / "ขวานผ่าซาก" = พูดตรงเกินไปไม่เกรงใจใคร'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'การอ่านจับใจความสำคัญ',
+            prompt: '"ภาวะหมดไฟในการทำงาน (Burnout) ไม่ใช่เพียงอาการเหนื่อยล้าทางกายชั่วคราว แต่เป็นกลุ่มอาการที่เกิดจากความเครียดเรื้อรังในที่ทำงานซึ่งไม่ได้รับการจัดการอย่างเหมาะสม ส่งผลให้ผู้เผชิญภาวะนี้รู้สึกสูญเสียพลังงาน มองงานในแง่ลบ และประสิทธิภาพการทำงานลดลง"\n\nคำถามข้อใดไม่สามารถหาคำตอบได้จากข้อความข้างต้น?',
+            choices: [
+              'ภาวะหมดไฟในการทำงานมีสาเหตุมาจากอะไร',
+              'อาการของผู้ที่เผชิญภาวะหมดไฟมีลักษณะอย่างไร',
+              'วิธีการรักษาภาวะหมดไฟด้วยยาต้องใช้ระยะเวลานานเท่าใด',
+              'ภาวะหมดไฟแตกต่างจากความเหนื่อยล้าชั่วคราวหรือไม่'
+            ],
+            correctIndex: 2,
+            solution: 'บทความกล่าวถึงสาเหตุ อาการ และความแตกต่างจากความเหนื่อยล้าชั่วคราว แต่ไม่ได้กล่าวถึง "วิธีการรักษาด้วยยาและระยะเวลา" เลย'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'ประโยคบกพร่องและระดับภาษา',
+            prompt: 'ข้อใดใช้คำเชื่อม (สันธาน) ได้ถูกต้องและเหมาะสมกับความหมายของประโยค?',
+            choices: [
+              'ถึงแม้ว่าเขาจะเตรียมตัวอ่านหนังสือมาอย่างดี ดังนั้นเขาจึงสอบได้คะแนนสูงสุด',
+              'เนื่องจากสภาพอากาศแปรปรวนอย่างหนัก เที่ยวบินทั้งหมดจึงถูกเลื่อนออกไป',
+              'เธอชอบรับประทานอาหารรสจัด เพราะฉะนั้นพี่สาวของเธอชอบอาหารรสจืด',
+              'หากฝนไม่ตกหนักในเย็นวันนี้ แต่พวกเราจะออกไปวิ่งออกกำลังกายที่สวนสาธารณะ'
+            ],
+            correctIndex: 1,
+            solution: '• ข้อ ก. ใช้ "ถึงแม้ว่า...ดังนั้น" ขัดแย้งกัน\n• ข้อ ค. ควรใช้คำเชื่อมความขัดแย้ง ("แต่/ส่วน")\n• ข้อ ง. ใช้ "หาก...แต่" ผิดโครงสร้าง\n• ข้อ ข. ใช้ "เนื่องจาก...จึง" แสดงเหตุและผลได้ถูกต้อง'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'การใช้คำและสำนวนความหมายโดยนัย',
+            prompt: 'คำซ้อนในข้อใดเป็น "คำซ้อนเพื่อเสียง" ทั้งหมด?',
+            choices: ['บ้านเรือน ทรัพย์สิน จิตใจ', 'งอแง จุกจิก เกะกะ', 'ดูแล รักษา ป้องกัน', 'เสื้อผ้า หน้าตา ถ้วยชาม'],
+            correctIndex: 1,
+            solution: 'คำซ้อนเพื่อเสียงเกิดจากการนำคำที่มีเสียงพยัญชนะต้นหรือสระคล้ายคลึงกันมาซ้อนกัน เช่น งอแง, จุกจิก, เกะกะ (ส่วนข้ออื่นเป็นคำซ้อนเพื่อความหมาย)'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'การวิเคราะห์โครงสร้างเหตุผล',
+            prompt: 'พิจารณาข้อความต่อไปนี้:\n(1) การอ่านหนังสือวันละ 30 นาทีช่วยพัฒนาทักษะการคิดวิเคราะห์และเพิ่มคลังคำศัพท์\n(2) นอกจากนี้ ยังช่วยลดความเครียดและฝึกสมาธิให้จดจ่อได้นานขึ้น\n(3) เยาวชนไทยจึงควรปลูกฝังนิสัยรักการอ่านให้เป็นส่วนหนึ่งของกิจวัตรประจำวัน\n\nส่วนใดทำหน้าที่เป็น "ข้อสรุป" ของข้อความนี้?',
+            choices: ['ส่วนที่ (1)', 'ส่วนที่ (2)', 'ส่วนที่ (3)', 'ส่วนที่ (1) และ (2) ร่วมกัน'],
+            correctIndex: 2,
+            solution: 'ส่วนที่ (1) และ (2) เป็นข้อสนับสนุน (เหตุผล) ส่วนที่ (3) มีคำว่า "จึงควร" เป็นตัวบ่งชี้ข้อสรุป'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'การอนุมานและเจตนาผู้เขียน',
+            prompt: 'น้ำเสียงของผู้เขียนในข้อความต่อไปนี้เป็นอย่างไร?\n"น่าเสียดายที่พื้นที่สีเขียวใจกลางเมืองหลายแห่งถูกแปรสภาพเป็นอาคารพาณิชย์ไปทีละน้อย จนคนเมืองแทบไม่เหลือพื้นที่สำหรับสูดอากาศบริสุทธิ์และพักผ่อนหย่อนใจอีกต่อไป"',
+            choices: ['ประชดประชันและโกรธเกรี้ยว', 'ห่วงใยและเสียดาย', 'ชื่นชมและยินดี', 'ขบขันและล้อเลียน'],
+            correctIndex: 1,
+            solution: 'คำว่า "น่าเสียดายที่..." และ "จนคนเมืองแทบไม่เหลือพื้นที่..." สะท้อนอารมณ์ห่วงใยสิ่งแวดล้อมและเสียดายพื้นที่สีเขียวที่หายไป'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'ประโยคบกพร่องและระดับภาษา',
+            prompt: 'ข้อใดเขียนสะกดคำได้ถูกต้องทุกคำ?',
+            choices: ['อนุญาต สังเกต กะเพรา', 'อนุญาติ สังเกตุ กระเพรา', 'อนุญาต สังเกตุ กะเพรา', 'อนุญาติ สังเกต กระเพรา'],
+            correctIndex: 0,
+            solution: 'คำที่เขียนถูกต้องตามพจนานุกรมฉบับราชบัณฑิตยสถาน คือ "อนุญาต" (ไม่มีสระอิ), "สังเกต" (ไม่มีสระอุ) และ "กะเพรา" (ไม่มี ร)'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'การอ่านจับใจความสำคัญ',
+            prompt: '"ความฉลาดทางดิจิทัล (Digital Intelligence) ไม่ได้หมายถึงเพียงความสามารถในการใช้งานอุปกรณ์เทคโนโลยีได้อย่างคล่องแคล่วเท่านั้น แต่ยังครอบคลุมถึงการรู้เท่าทันสื่อ การรักษาความปลอดภัยของข้อมูลส่วนบุคคล และการเคารพสิทธิของผู้อื่นในโลกออนไลน์"\n\nแนวคิดหลักของข้อความนี้ตรงกับข้อใด?',
+            choices: [
+              'ผู้ที่มีความฉลาดทางดิจิทัลต้องเขียนโปรแกรมคอมพิวเตอร์ได้',
+              'ความฉลาดทางดิจิทัลต้องอาศัยทั้งทักษะการใช้งาน การรู้เท่าทัน และจริยธรรมออนไลน์',
+              'การรักษาความปลอดภัยของข้อมูลเป็นหน้าที่ของบริษัทเทคโนโลยีเท่านั้น',
+              'เยาวชนรุ่นใหม่มีความฉลาดทางดิจิทัลสูงกว่าผู้ใหญ่เสมอ'
+            ],
+            correctIndex: 1,
+            solution: 'โครงสร้าง "ไม่ได้หมายถึงเพียง...เท่านั้น แต่ยังครอบคลุมถึง..." เน้นให้เห็นองค์ประกอบที่สมบูรณ์ของความฉลาดทางดิจิทัล ทั้งทักษะ การรู้เท่าทัน และจริยธรรม (ข้อ ข.)'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'การใช้คำและสำนวนความหมายโดยนัย',
+            prompt: 'คำว่า "มือ" ในข้อใดมีความหมายโดยนัยว่า "ผู้ที่มีความเชี่ยวชาญหรือชำนาญงาน"?',
+            choices: [
+              'เขาทำงานหนักจนมือด้านไปหมด',
+              'ทีมงานชุดนี้ล้วนเป็นมืออาชีพที่ผ่านประสบการณ์มาอย่างโชกโชน',
+              'กรุณาล้างมือให้สะอาดก่อนรับประทานอาหาร',
+              'ของชิ้นนี้เป็นสินค้ามือสองที่สภาพยังดีมาก'
+            ],
+            correctIndex: 1,
+            solution: '"มืออาชีพ" ใช้คำว่า "มือ" ในความหมายโดยนัยหมายถึงผู้ที่มีความชำนาญ เชี่ยวชาญ และมีมาตรฐานในการทำงานสูง'
+          }
+        ]
+      },
+      {
+        id: 'sci',
+        code: 'NETSAT 201',
+        name: 'ความฉลาดรู้เฉพาะด้านวิทยาศาสตร์และเทคโนโลยี',
+        shortName: 'วิทยาศาสตร์และเทคโนโลยี (Science & Tech)',
+        subtitle: 'บูรณาการสมรรถนะฟิสิกส์ เคมี ชีววิทยา โลกดาราศาสตร์ และวิทยาการคำนวณในชีวิตจริง',
+        icon: 'atom',
+        color: 'from-emerald-600 to-teal-600',
+        badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        iconBg: 'bg-emerald-100 text-emerald-600',
+        recommendedTime: '45 นาที',
+        trendSummary: 'เน้นการอ่านข้อมูลจากการทดลอง กราฟ และสถานการณ์ประยุกต์ข้ามศาสตร์ เช่น พลังงานสะอาด ภาวะโลกร้อน โรคอุบัติใหม่ พันธุวิศวกรรม และแนวคิดเชิงคำนวณ/AI',
+        topics: ['พลังงานและกลศาสตร์ประยุกต์', 'สสารและปฏิกิริยาในชีวิตประจำวัน', 'สิ่งมีชีวิต ระบบนิเวศ และพันธุศาสตร์', 'โลก ดาราศาสตร์ และสิ่งแวดล้อม', 'เทคโนโลยีและวิทยาการคำนวณ'],
+        questions: [
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'พลังงานและกลศาสตร์ประยุกต์',
+            prompt: 'รถยนต์มวล 1,000 กิโลกรัม เคลื่อนที่บนถนนราบด้วยอัตราเร็วคงตัว 20 เมตรต่อวินาที เมื่อคนขับเหยียบเบรก รถไถลไปได้ระยะทาง 40 เมตรจึงหยุดนิ่ง ขนาดของแรงเสียดทานเฉลี่ยที่กระทำต่อรถยนต์มีค่าเท่าใด?',
+            choices: ['2,500 นิวตัน', '5,000 นิวตัน', '10,000 นิวตัน', '20,000 นิวตัน'],
+            correctIndex: 1,
+            solution: 'ใช้ทฤษฎีบทงาน-พลังงานจลน์: W_f = ΔEₖ\n• พลังงานจลน์เริ่มต้น Eₖ₁ = ½mv² = ½(1,000)(20)² = 200,000 จูล\n• -f × 40 = 0 - 200,000 ⇒ f = 200,000 / 40 = 5,000 นิวตัน'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'สสารและปฏิกิริยาในชีวิตประจำวัน',
+            prompt: 'ในการเตรียมสารละลายโซเดียมไฮดรอกไซด์ (NaOH, มวลโมเลกุล = 40 g/mol) เข้มข้น 0.5 โมลต่อลิตร ปริมาตร 200 มิลลิลิตร จะต้องชั่งผลึก NaOH บริสุทธิ์มากี่กรัม?',
+            choices: ['2.0 กรัม', '4.0 กรัม', '8.0 กรัม', '20.0 กรัม'],
+            correctIndex: 1,
+            solution: 'จำนวนโมล n = (C × V)/1,000 = (0.5 × 200)/1,000 = 0.1 โมล\n• มวล g = n × MW = 0.1 × 40 = 4.0 กรัม'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'สิ่งมีชีวิต ระบบนิเวศ และพันธุศาสตร์',
+            prompt: 'โรคธาลัสซีเมียถ่ายทอดทางพันธุกรรมผ่านยีนด้อยบนออโตโซม (A = ปกติ, a = ยีนด้อย) หากสามีและภรรยาต่างเป็นพาหะ (Aa) โอกาสที่ลูกคนแรกจะปกติและไม่เป็นพาหะคิดเป็นร้อยละเท่าใด?',
+            choices: ['ร้อยละ 25', 'ร้อยละ 50', 'ร้อยละ 75', 'ร้อยละ 100'],
+            correctIndex: 0,
+            solution: 'Aa × Aa ได้ลูก 4 แบบคือ AA (25%), Aa (50%), aa (25%)\n• ลูกที่ปกติและไม่เป็นพาหะคือจีโนไทป์ AA ซึ่งมีโอกาสเท่ากับ ร้อยละ 25'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'พลังงานและกลศาสตร์ประยุกต์',
+            prompt: 'เครื่องใช้ไฟฟ้าชนิดหนึ่งระบุสเปกไว้ว่า "220 V, 1,100 W" หากนำไปใช้งานกับไฟบ้าน 220 โวลต์ เป็นเวลา 2 ชั่วโมง จะสิ้นเปลืองพลังงานไฟฟ้ากี่หน่วย (ยูนิต)?',
+            choices: ['1.1 หน่วย', '2.2 หน่วย', '5.0 หน่วย', '11.0 หน่วย'],
+            correctIndex: 1,
+            solution: 'กำลังไฟฟ้า P = 1,100 W = 1.1 kW\n• พลังงานไฟฟ้า = P (kW) × t (h) = 1.1 × 2 = 2.2 หน่วย (kWh)'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'เทคโนโลยีและวิทยาการคำนวณ',
+            prompt: 'ในการพัฒนาระบบปัญญาประดิษฐ์ (AI) คัดกรองภาพรังสีปอด หากชุดข้อมูลฝึกสอน (Training Data) มีเฉพาะภาพผู้ป่วยสูงอายุเท่านั้น ปัญหาสำคัญที่อาจเกิดขึ้นเมื่อใช้งานจริงคือข้อใด?',
+            choices: [
+              'โมเดลประมวลผลช้าลงเพราะไฟล์ภาพใหญ่เกินไป',
+              'เกิดอคติของข้อมูล (Data Bias) ทำให้ความแม่นยำในผู้ป่วยกลุ่มวัยอื่นลดลง',
+              'หน่วยความจำเครื่องแม่ข่ายเต็มทันที',
+              'ระบบไม่สามารถบันทึกผลลัพธ์ลงฐานข้อมูลได้'
+            ],
+            correctIndex: 1,
+            solution: 'ข้อมูลฝึกสอนที่ขาดความหลากหลายจะทำให้โมเดลเกิด Data Bias ส่งผลให้ความแม่นยำในการทำนายกลุ่มประชากรช่วงวัยอื่นลดลง'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'โลก ดาราศาสตร์ และสิ่งแวดล้อม',
+            prompt: 'ปรากฏการณ์เรือนกระจกที่ทวีความรุนแรงขึ้นในปัจจุบันมีสาเหตุหลักมาจากแก๊สในข้อใดมากที่สุด?',
+            choices: ['แก๊สออกซิเจน (O₂) และแก๊สอาร์กอน (Ar)', 'แก๊สคาร์บอนไดออกไซด์ (CO₂) และแก๊สมีเทน (CH₄)', 'แก๊สไนโตรเจน (N₂) และแก๊สฮีเลียม (He)', 'แก๊สไฮโดรเจน (H₂) และแก๊สนีออน (Ne)'],
+            correctIndex: 1,
+            solution: 'แก๊สเรือนกระจกหลักที่เกิดจากกิจกรรมมนุษย์ (การเผาไหม้เชื้อเพลิงฟอสซิล เกษตรกรรม และปศุสัตว์) คือ คาร์บอนไดออกไซด์ (CO₂) และมีเทน (CH₄)'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'สิ่งมีชีวิต ระบบนิเวศ และพันธุศาสตร์',
+            prompt: 'เหตุใดการใช้ยาปฏิชีวนะ (Antibiotics) อย่างพร่ำเพรื่อหรือไม่ครบตามแพทย์สั่งจึงทำให้เกิดปัญหา "เชื้อแบคทีเรียดื้อยา"?',
+            choices: [
+              'ยาปฏิชีวนะไปกระตุ้นให้ร่างกายมนุษย์สร้างภูมิคุ้มกันต่อยา',
+              'แบคทีเรียที่กลายพันธุ์และทนต่อยาอยู่รอดและถ่ายทอดพันธุกรรมเพิ่มจำนวนมากขึ้น',
+              'ยาปฏิชีวนะเปลี่ยนสภาพกลายเป็นอาหารของแบคทีเรีย',
+              'เชื้อไวรัสกลายพันธุ์กลายเป็นแบคทีเรียชนิดใหม่'
+            ],
+            correctIndex: 1,
+            solution: 'ตามหลักการคัดเลือกโดยธรรมชาติ (Natural Selection) แบคทีเรียสายพันธุ์ที่กลายพันธุ์จนต้านทานยาได้จะรอดชีวิตและแบ่งตัวเพิ่มจำนวนจนกลายเป็นประชากรส่วนใหญ่'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'พลังงานและกลศาสตร์ประยุกต์',
+            prompt: 'แผงโซลาร์เซลล์ (Solar Cell) บนหลังคาบ้านทำหน้าที่เปลี่ยนพลังงานรูปใดให้เป็นพลังงานไฟฟ้า?',
+            choices: ['พลังงานความร้อนเป็นพลังงานไฟฟ้า', 'พลังงานแสงเป็นพลังงานไฟฟ้า', 'พลังงานกลเป็นพลังงานไฟฟ้า', 'พลังงานเคมีเป็นพลังงานไฟฟ้า'],
+            correctIndex: 1,
+            solution: 'เซลล์แสงอาทิตย์ (Photovoltaic cell) อาศัยปรากฏการณ์โฟโตโวลตาอิก เปลี่ยน "พลังงานแสง" โดยตรงให้เป็น "พลังงานไฟฟ้ากระแสตรง"'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'สสารและปฏิกิริยาในชีวิตประจำวัน',
+            prompt: 'เกษตรกรตรวจวัดค่า pH ของดินในแปลงเพาะปลูกได้เท่ากับ 4.5 ซึ่งดินมีสภาพเป็นกรดจัดเกินไป ควรเติมสารในข้อใดเพื่อปรับสภาพความเป็นกรดของดินให้เหมาะสมต่อการเพาะปลูก?',
+            choices: ['ปุ๋ยแอมโมเนียมซัลเฟต', 'ปูนขาว (CaO) หรือหินปูนบด (CaCO₃)', 'ผงกำมะถัน', 'สารส้ม'],
+            correctIndex: 1,
+            solution: 'ปูนขาว (CaO) และแคลเซียมคาร์บอเนต (CaCO₃) มีสมบัติเป็นเบส จึงใช้สะเทินกรดในดินเปรี้ยวเพื่อเพิ่มค่า pH ของดินได้'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'โลก ดาราศาสตร์ และสิ่งแวดล้อม',
+            prompt: 'ดาวเทียมสำรวจทรัพยากรธรรมชาติที่โคจรรอบโลกด้วยคาบการโคจรเท่ากับ 24 ชั่วโมง และอยู่เหนือตำแหน่งเดิมบนเส้นศูนย์สูตรตลอดเวลา เรียกว่าดาวเทียมประเภทใด?',
+            choices: ['ดาวเทียมวงโคจรต่ำ (LEO)', 'ดาวเทียมค้างฟ้า (Geostationary Satellite)', 'ดาวเทียมสำรวจขั้วโลก', 'กล้องโทรทรรศน์อวกาศ'],
+            correctIndex: 1,
+            solution: 'ดาวเทียมค้างฟ้า (Geostationary Satellite) มีคาบการโคจรรอบโลก 24 ชั่วโมงเท่ากับการหมุนรอบตัวเองของโลก ทำให้ดูเหมือนหยุดนิ่งอยู่เหนือจุดเดิมตลอดเวลา'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'เทคโนโลยีและวิทยาการคำนวณ',
+            prompt: 'อัลกอริทึมการค้นหาแบบทวิภาค (Binary Search) มีเงื่อนไขสำคัญประการใดก่อนเริ่มค้นหาข้อมูลในรายการ?',
+            choices: [
+              'ข้อมูลในรายการต้องมีจำนวนเป็นเลขคู่เสมอ',
+              'ข้อมูลในรายการต้องได้รับการเรียงลำดับ (Sorted) ไว้เรียบร้อยแล้ว',
+              'ข้อมูลทุกตัวในรายการต้องเป็นจำนวนเต็มบวกเท่านั้น',
+              'ต้องค้นหาจากสมาชิกตัวแรกไปทีละตัวจนถึงตัวสุดท้าย'
+            ],
+            correctIndex: 1,
+            solution: 'Binary Search ทำงานโดยแบ่งครึ่งช่วงการค้นหาทีละครึ่ง จึงจำเป็นต้องเรียงลำดับข้อมูล (จากน้อยไปมากหรือมากไปน้อย) ไว้ล่วงหน้า'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'สิ่งมีชีวิต ระบบนิเวศ และพันธุศาสตร์',
+            prompt: 'ในระบบนิเวศแหล่งน้ำ หากมีปุ๋ยเคมีและน้ำทิ้งที่มีฟอสเฟตและไนเตรตสูงไหลลงสู่แหล่งน้ำจำนวนมาก จะเกิดปรากฏการณ์ใดที่ทำให้สัตว์น้ำตายเป็นจำนวนมาก?',
+            choices: ['การเกิดฝนกรด (Acid Rain)', 'ปรากฏการณ์ยูโทรฟิเคชัน (Eutrophication)', 'การสะสมสารพิษทางชีวภาพ (Biomagnification)', 'ปรากฏการณ์ลานีญา'],
+            correctIndex: 1,
+            solution: 'ยูโทรฟิเคชัน (Eutrophication) คือการที่ธาตุอาหารในน้ำสูงเกินไป ทำให้สาหร่ายและแพลงก์ตอนพืชเจริญเติบโตอย่างรวดเร็ว (Algal bloom) บดบังแสงและใช้ออกซิเจนจนหมดทำให้น้ำเน่าเสีย'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'พลังงานและกลศาสตร์ประยุกต์',
+            prompt: 'คลื่นแม่เหล็กไฟฟ้าชนิดใดมีความถี่สูงที่สุดและมีอำนาจทะลุทะลวงสูงมาก ใช้ในการฉายรังสีรักษาโรคมะเร็ง?',
+            choices: ['คลื่นไมโครเวฟ', 'รังสีอินฟราเรด', 'รังสีอัลตราไวโอเลต', 'รังสีแกมมา (Gamma rays)'],
+            correctIndex: 3,
+            solution: 'เรียงลำดับความถี่คลื่นแม่เหล็กไฟฟ้าจากต่ำไปสูง: วิทยุ < ไมโครเวฟ < อินฟราเรด < แสงที่ตามองเห็น < อัลตราไวโอเลต < รังสีเอกซ์ < รังสีแกมมา'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'สสารและปฏิกิริยาในชีวิตประจำวัน',
+            prompt: 'เพราะเหตุใดการเก็บอาหารไว้ในตู้เย็นจึงช่วยชะลอการเน่าเสียของอาหารได้?',
+            choices: [
+              'ความเย็นทำลายโครงสร้างโมเลกุลของอาหารทั้งหมด',
+              'อุณหภูมิต่ำช่วยลดอัตราการเกิดปฏิกิริยาเคมีและการทำงานของเอนไซม์ในจุลินทรีย์',
+              'ภายในตู้เย็นไม่มีแก๊สออกซิเจนหลงเหลืออยู่เลย',
+              'ความเย็นเปลี่ยนน้ำในอาหารให้กลายเป็นสารกันบูด'
+            ],
+            correctIndex: 1,
+            solution: 'อุณหภูมิที่ต่ำลงทำให้อนุภาคเคลื่อนที่ช้าลง ลดอัตราการเกิดปฏิกิริยาเคมีและยับยั้งการทำงานของเอนไซม์ในแบคทีเรียและเชื้อรา'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'โลก ดาราศาสตร์ และสิ่งแวดล้อม',
+            prompt: 'สาเหตุสำคัญที่ทำให้เกิดฤดูกาลบนโลกคือข้อใด?',
+            choices: [
+              'ระยะห่างระหว่างโลกกับดวงอาทิตย์เปลี่ยนแปลงมากในแต่ละเดือน',
+              'แกนหมุนของโลกเอียงทำมุมประมาณ 23.5 องศากับแนวตั้งฉากของระนาบวงโคจร',
+              'ดวงจันทร์โคจรรอบโลกด้วยความเร็วไม่สม่ำเสมอ',
+              'การเกิดจุดดับบนดวงอาทิตย์ (Sunspots)'
+            ],
+            correctIndex: 1,
+            solution: 'การที่แกนของโลกเอียง 23.5 องศาขณะโคจรรอบดวงอาทิตย์ ทำให้แต่ละซีกโลกได้รับความเข้มแสงและระยะเวลากลางวัน-กลางคืนแตกต่างกันในรอบปี เกิดเป็นฤดูกาล'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'เทคโนโลยีและวิทยาการคำนวณ',
+            prompt: 'เทคโนโลยีบล็อกเชน (Blockchain) มีจุดเด่นสำคัญในด้านความปลอดภัยของข้อมูลอย่างไร?',
+            choices: [
+              'เก็บข้อมูลทั้งหมดไว้ในคอมพิวเตอร์แม่ข่ายเพียงเครื่องเดียว',
+              'กระจายสำเนาข้อมูลแบบเข้ารหัสเชื่อมโยงเป็นห่วงโซ่ ทำให้แก้ไขย้อนหลังได้ยากมาก',
+              'ลบข้อมูลเก่าทิ้งอัตโนมัติทุกๆ 24 ชั่วโมง',
+              'ไม่ต้องใช้อินเทอร์เน็ตในการส่งข้อมูลระหว่างผู้ใช้'
+            ],
+            correctIndex: 1,
+            solution: 'Blockchain เป็นระบบบัญชีแยกประเภทแบบกระจายศูนย์ (Decentralized) ที่แต่ละบล็อกเชื่อมโยงกันด้วยค่าแฮช (Hash) ทำให้ไม่สามารถปลอมแปลงหรือแก้ไขข้อมูลย้อนหลังได้โดยง่าย'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'สิ่งมีชีวิต ระบบนิเวศ และพันธุศาสตร์',
+            prompt: 'วัคซีนชนิด mRNA ที่ใช้ป้องกันโรคติดเชื้อไวรัสทำงานอย่างไรในร่างกายมนุษย์?',
+            choices: [
+              'นำเชื้อไวรัสที่ยังมีชีวิตและแข็งแรงฉีดเข้าสู่กระแสเลือดโดยตรง',
+              'ส่งรหัสพันธุกรรมเพื่อให้เซลล์ร่างกายสร้างโปรตีนส่วนหนามของไวรัส แล้วกระตุ้นภูมิคุ้มกัน',
+              'ทำลายเม็ดเลือดขาวทั้งหมดแล้วสร้างเม็ดเลือดขาวชุดใหม่',
+              'เคลือบผิวปอดไม่ให้ไวรัสเกาะติดได้ตลอดชีวิต'
+            ],
+            correctIndex: 1,
+            solution: 'วัคซีน mRNA นำรหัสพันธุกรรมสำหรับสร้างโปรตีนเฉพาะของเชื้อ (เช่น Spike protein) เข้าสู่เซลล์เพื่อให้ร่างกายสร้างโปรตีนนั้นและกระตุ้นระบบภูมิคุ้มกันให้จดจำเชื้อได้'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'พลังงานและกลศาสตร์ประยุกต์',
+            prompt: 'นักบินอวกาศที่อยู่บนสถานีอวกาศนานาชาติ (ISS) อยู่ในสภาพไร้น้ำหนักเนื่องมาจากสาเหตุใด?',
+            choices: [
+              'บริเวณนั้นไม่มีแรงโน้มถ่วงของโลกกระทำเลยแม้แต่น้อย',
+              'สถานีอวกาศและนักบินอวกาศกำลังตกอย่างอิสระ (Free fall) รอบโลกด้วยความเร่งเท่ากัน',
+              'ชุดนักบินอวกาศสร้างแรงต้านแรงโน้มถ่วงขึ้นมา',
+              'แรงดึงดูดจากดวงจันทร์หักล้างกับแรงโน้มถ่วงโลกจนเป็นศูนย์'
+            ],
+            correctIndex: 1,
+            solution: 'ที่ระดับความสูงของ ISS ยังมีแรงโน้มถ่วงโลกเกือบ 90% ของผิวโลก แต่สถานีอวกาศโคจรด้วยความเร็วสูงจึงตกอย่างอิสระรอบโลกตลอดเวลา ทำให้ไม่มีแรงปฏิกิริยาจากพื้นดันตัวนักบิน จึงรู้สึกไร้น้ำหนัก'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'สสารและปฏิกิริยาในชีวิตประจำวัน',
+            prompt: 'ข้อใดเป็นการเปลี่ยนแปลงทางเคมีทั้งหมด?',
+            choices: [
+              'การหลอมเหลวของน้ำแข็ง และการเดือดของน้ำ',
+              'การเกิดสนิมเหล็ก และการหมักแป้งเป็นแอลกอฮอล์',
+              'การฉีกกระดาษ และการละลายเกลือในน้ำ',
+              'การระเหิดของลูกเหม็น และการบดเมล็ดกาแฟ'
+            ],
+            correctIndex: 1,
+            solution: 'การเกิดสนิมเหล็กและการหมักทำให้เกิดสารใหม่ที่มีสมบัติแตกต่างจากสารเดิม จึงเป็นการเปลี่ยนแปลงทางเคมี ส่วนข้ออื่นเป็นเพียงการเปลี่ยนสถานะหรือรูปทรงทางกายภาพ'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'โลก ดาราศาสตร์ และสิ่งแวดล้อม',
+            prompt: 'ค่าดัชนีคุณภาพอากาศ (AQI) ที่สูงเกินมาตรฐานจากฝุ่น PM 2.5 มีความอันตรายต่อสุขภาพมนุษย์อย่างไร?',
+            choices: [
+              'ฝุ่นมีขนาดใหญ่จึงติดค้างอยู่เฉพาะบริเวณขนจมูกเท่านั้น',
+              'ฝุ่นมีขนาดเล็กกว่า 2.5 ไมครอน สามารถผ่านเข้าสู่ถุงลมปอดและซึมเข้ากระแสเลือดได้',
+              'ฝุ่น PM 2.5 ช่วยเพิ่มปริมาณออกซิเจนในถุงลมปอด',
+              'ฝุ่น PM 2.5 สลายตัวได้ทันทีเมื่อสัมผัสความชื้นในลำคอ'
+            ],
+            correctIndex: 1,
+            solution: 'ฝุ่น PM 2.5 มีเส้นผ่านศูนย์กลางเล็กกว่า 2.5 ไมโครเมตร สามารถเล็ดลอดระบบกรองของทางเดินหายใจส่วนบนลงสู่ถุงลมปอดและเข้าสู่ระบบไหลเวียนเลือดได้'
+          }
+        ]
+      },
+      {
+        id: 'phy',
+        code: 'NETSAT 202',
+        name: 'ความฉลาดรู้เฉพาะด้านฟิสิกส์',
+        shortName: 'ฟิสิกส์ (Physics)',
+        subtitle: 'เจาะลึกกลศาสตร์ คลื่น เสียง แสง ไฟฟ้าแม่เหล็ก และฟิสิกส์ยุคใหม่เชิงวิเคราะห์',
+        icon: 'zap',
+        color: 'from-cyan-600 to-blue-700',
+        badgeBg: 'bg-cyan-50 text-cyan-800 border-cyan-200',
+        iconBg: 'bg-cyan-100 text-cyan-700',
+        recommendedTime: '45 นาที',
+        trendSummary: 'เน้นความเข้าใจเชิงมโนทัศน์ (Conceptual Physics) การแปลกราฟการเคลื่อนที่ การอนุรักษ์พลังงานและโมเมนตัม วงจรไฟฟ้ากระแสตรง การหักเหและการแทรกสอดของคลื่น รวมถึงกัมมันตภาพรังสีและฟิสิกส์อะตอม',
+        topics: ['การเคลื่อนที่และกฎของนิวตัน', 'งาน พลังงาน และโมเมนตัม', 'คลื่น เสียง และแสง', 'ไฟฟ้าและแม่เหล็ก', 'ฟิสิกส์อะตอมและนิวเคลียร์'],
+        questions: [
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'การเคลื่อนที่และกฎของนิวตัน',
+            prompt: 'วัตถุมวล 5 กิโลกรัม วางอยู่บนพื้นราบที่มีสัมประสิทธิ์ความเสียดทานจลน์ 0.2 เมื่อออกแรงดึงในแนวระดับขนาด 20 นิวตัน วัตถุจะเคลื่อนที่ด้วยความเร่งกี่เมตรต่อวินาที² (กำหนด g = 10 m/s²)?',
+            choices: ['1.0 m/s²', '2.0 m/s²', '3.0 m/s²', '4.0 m/s²'],
+            correctIndex: 1,
+            solution: 'แรงเสียดทานจลน์ fₖ = μₖN = 0.2 × (5 × 10) = 10 นิวตัน\n• จากกฎข้อ 2 ของนิวตัน ΣF = ma ⇒ 20 - 10 = 5a ⇒ 10 = 5a ⇒ a = 2.0 m/s²'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'งาน พลังงาน และโมเมนตัม',
+            prompt: 'ปล่อยก้อนหินมวล 2 กิโลกรัม จากยอดตึกสูง 20 เมตร ลงมาในแนวดิ่ง เมื่อก้อนหินตกลงมาอยู่ที่ความสูง 5 เมตรจากพื้นดิน จะมีพลังงานจลน์เท่ากับกี่จูล (กำหนด g = 10 m/s² และไม่คิดแรงต้านอากาศ)?',
+            choices: ['100 จูล', '200 จูล', '300 จูล', '400 จูล'],
+            correctIndex: 2,
+            solution: 'ใช้กฎการอนุรักษ์พลังงานกล: Eₚ₁ + Eₖ₁ = Eₚ₂ + Eₖ₂\n• 2(10)(20) + 0 = 2(10)(5) + Eₖ₂\n• 400 = 100 + Eₖ₂ ⇒ Eₖ₂ = 300 จูล'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'คลื่น เสียง และแสง',
+            prompt: 'คลื่นขบวนหนึ่งมีความถี่ 50 เฮิรตซ์ เคลื่อนที่ด้วยอัตราเร็ว 300 เมตรต่อวินาที ระยะห่างระหว่างสันคลื่นที่อยู่ติดกันมีค่าเท่าใด?',
+            choices: ['3 เมตร', '6 เมตร', '15 เมตร', '60 เมตร'],
+            correctIndex: 1,
+            solution: 'ระยะห่างระหว่างสันคลื่นที่ติดกันคือความยาวคลื่น (λ)\n• จากสูตร v = fλ ⇒ 300 = 50 × λ ⇒ λ = 6 เมตร'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ไฟฟ้าและแม่เหล็ก',
+            prompt: 'ตัวต้านทานขนาด 6 โอห์ม และ 3 โอห์ม ต่อกันแบบขนาน แล้วนำไปต่อเข้ากับแบตเตอรี่ขนาด 12 โวลต์ ความต้านทานภายในเป็นศูนย์ กระแสไฟฟ้าที่ไหลออกจากแบตเตอรี่มีค่ากี่แอมแปร์?',
+            choices: ['2 แอมแปร์', '4 แอมแปร์', '6 แอมแปร์', '9 แอมแปร์'],
+            correctIndex: 2,
+            solution: 'ความต้านทานรวมแบบขนาน: 1/R_total = 1/6 + 1/3 = 3/6 = 1/2 ⇒ R_total = 2 โอห์ม\n• จากกฎของโอห์ม I = V / R_total = 12 / 2 = 6 แอมแปร์'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'งาน พลังงาน และโมเมนตัม',
+            prompt: 'รถทดลองมวล 2 กิโลกรัม เคลื่อนที่ด้วยความเร็ว 4 เมตรต่อวินาที พุ่งเข้าชนและติดไปกับรถทดลองอีกคันหนึ่งที่มีมวล 2 กิโลกรัม ซึ่งหยุดนิ่งอยู่บนรางลื่น ความเร็วหลังชนของรถทั้งสองคันเท่ากับเท่าใด?',
+            choices: ['1.0 m/s', '2.0 m/s', '4.0 m/s', '8.0 m/s'],
+            correctIndex: 1,
+            solution: 'ใช้กฎการอนุรักษ์โมเมนตัม: m₁u₁ + m₂u₂ = (m₁ + m₂)v\n• (2)(4) + (2)(0) = (2 + 2)v ⇒ 8 = 4v ⇒ v = 2.0 m/s'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'การเคลื่อนที่และกฎของนิวตัน',
+            prompt: 'โยนลูกบอลขึ้นในแนวดิ่งด้วยความเร็วต้น 30 เมตรต่อวินาที ลูกบอลจะขึ้นไปได้สูงสุดกี่เมตรก่อนตกลงมา (กำหนด g = 10 m/s²)?',
+            choices: ['15 เมตร', '30 เมตร', '45 เมตร', '90 เมตร'],
+            correctIndex: 2,
+            solution: 'ที่จุดสูงสุดความเร็วปลาย v = 0, u = 30 m/s, a = -10 m/s²\n• ใช้สูตร v² = u² + 2as ⇒ 0 = 30² + 2(-10)s ⇒ 20s = 900 ⇒ s = 45 เมตร'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'คลื่น เสียง และแสง',
+            prompt: 'วางวัตถุหน้าเลนส์นูนที่มีความยาวโฟกัส 10 เซนติเมตร โดยวางวัตถุห่างจากเลนส์ 15 เซนติเมตร จะเกิดภาพชนิดใดและอยู่ห่างจากเลนส์กี่เซนติเมตร?',
+            choices: ['ภาพจริง ห่างจากเลนส์ 30 cm', 'ภาพเสมือน ห่างจากเลนส์ 30 cm', 'ภาพจริง ห่างจากเลนส์ 6 cm', 'ภาพเสมือน ห่างจากเลนส์ 6 cm'],
+            correctIndex: 0,
+            solution: 'ใช้สูตรเลนส์บาง 1/f = 1/s + 1/s\'\n• 1/10 = 1/15 + 1/s\' ⇒ 1/s\' = 1/10 - 1/15 = (3 - 2)/30 = 1/30\n• s\' = +30 cm (เครื่องหมายบวกแสดงว่าเป็นภาพจริง)'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'ไฟฟ้าและแม่เหล็ก',
+            prompt: 'อนุภาคโปรตอนเคลื่อนที่เข้าไปในบริเวณที่มีสนามแม่เหล็กสม่ำเสมอในทิศทางตั้งฉากกับทิศของสนามแม่เหล็ก แนวการเคลื่อนที่ของโปรตอนจะเป็นอย่างไร?',
+            choices: ['เคลื่อนที่เป็นเส้นตรงด้วยความเร็วคงตัว', 'เคลื่อนที่เป็นแนววงกลมด้วยอัตราเร็วคงตัว', 'หยุดนิ่งทันทีที่เข้าสู่สนามแม่เหล็ก', 'เคลื่อนที่เป็นเส้นตรงด้วยความเร่งเพิ่มขึ้นเรื่อยๆ'],
+            correctIndex: 1,
+            solution: 'แรงแม่เหล็ก F = qvB sin 90° มีทิศตั้งฉากกับความเร็ว v ตลอดเวลา ทำหน้าที่เป็นแรงสู่ศูนย์กลาง จึงทำให้อนุภาคเคลื่อนที่เป็นแนววงกลมด้วยอัตราเร็วคงตัว'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'ฟิสิกส์อะตอมและนิวเคลียร์',
+            prompt: 'ในปรากฏการณ์โฟโตอิเล็กทริก (Photoelectric Effect) หากต้องการให้อิเล็กตรอนหลุดออกจากผิวโลหะได้ จะต้องปรับสมบัติใดของแสงที่ตกกระทบ?',
+            choices: [
+              'เพิ่มความเข้มแสงให้มากขึ้นแม้ความถี่จะต่ำกว่าความถี่ขีดเริ่ม',
+              'ใช้แสงที่มีความถี่มากกว่าหรือเท่ากับความถี่ขีดเริ่ม (Threshold frequency) ของโลหะนั้น',
+              'ฉายแสงเป็นเวลานานขึ้นเพื่อให้โลหะสะสมพลังงาน',
+              'ลดความถี่ของแสงให้ต่ำลงและเพิ่มความยาวคลื่น'
+            ],
+            correctIndex: 1,
+            solution: 'ตามทฤษฎีควอนตัมของไอน์สไตน์ อิเล็กตรอนจะหลุดจากผิวโลหะได้ก็ต่อเมื่อโฟตอนของแสงมีพลังงาน (E = hf) มากกว่าหรือเท่ากับฟังก์ชันงาน (W = hf₀) นั่นคือ f ≥ f₀'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'การเคลื่อนที่และกฎของนิวตัน',
+            prompt: 'รถไฟเหาะตีลังกาเคลื่อนที่ผ่านจุดสูงสุดของรางวงกลมรัศมี 10 เมตร อัตราเร็วเชิงเส้นน้อยที่สุดที่ทำให้รถไฟเหาะไม่หลุดออกจากรางมีค่าเท่าใด (กำหนด g = 10 m/s²)?',
+            choices: ['5 m/s', '10 m/s', '15 m/s', '20 m/s'],
+            correctIndex: 1,
+            solution: 'ที่จุดสูงสุดหากรถพอดีไม่หลุดราง แรงปฏิกิริยาตั้งฉาก N = 0 เหลือเพียงน้ำหนัก mg เป็นแรงสู่ศูนย์กลาง:\n• mg = mv² / R ⇒ v = √(gR) = √(10 × 10) = 10 m/s'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'งาน พลังงาน และโมเมนตัม',
+            prompt: 'สปริงตัวหนึ่งมีค่านิจสปริง 200 นิวตันต่อเมตร เมื่อออกแรงดึงให้สปริงยืดออกจากตำแหน่งสมดุล 0.1 เมตร พลังงานศักย์ยืดหยุ่นที่สะสมในสปริงมีค่ากี่จูล?',
+            choices: ['1 จูล', '2 จูล', '10 จูล', '20 จูล'],
+            correctIndex: 0,
+            solution: 'พลังงานศักย์ยืดหยุ่น Eₚ = ½kx²\n• แทนค่า Eₚ = ½(200)(0.1)² = 100 × 0.01 = 1 จูล'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'คลื่น เสียง และแสง',
+            prompt: 'ระดับความเข้มเสียงที่ระยะห่างจากลำโพงจุดหนึ่งวัดได้ 80 เดซิเบล หากเพิ่มจำนวนลำโพงที่เหมือนกันทุกประการเป็น 10 ตัว ณ ตำแหน่งเดิม ระดับความเข้มเสียงรวมจะเป็นกี่เดซิเบล?',
+            choices: ['81 เดซิเบล', '90 เดซิเบล', '100 เดซิเบล', '800 เดซิเบล'],
+            correctIndex: 1,
+            solution: 'ใช้สูตร β₂ - β₁ = 10 log₁₀(I₂ / I₁)\n• ความเข้มเสียงเพิ่มเป็น 10 เท่า (I₂ = 10I₁) ⇒ β₂ - 80 = 10 log₁₀(10) = 10(1) = 10\n• β₂ = 80 + 10 = 90 เดซิเบล'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'ไฟฟ้าและแม่เหล็ก',
+            prompt: 'หม้อแปลงไฟฟ้าอุดมคติเครื่องหนึ่งมีจำนวนรอบขดลวดปฐมภูมิ 500 รอบ และขดลวดทุติยภูมิ 100 รอบ หากป้อนแรงดันไฟฟ้ากระแสสลับ 220 โวลต์ เข้าที่ขดลวดปฐมภูมิ แรงดันไฟฟ้าขาออกที่ขดลวดทุติยภูมิจะเท่ากับกี่โวลต์?',
+            choices: ['22 โวลต์', '44 โวลต์', '110 โวลต์', '1,100 โวลต์'],
+            correctIndex: 1,
+            solution: 'จากความสัมพันธ์ของหม้อแปลงอุดมคติ V₂ / V₁ = N₂ / N₁\n• V₂ / 220 = 100 / 500 = 1/5 ⇒ V₂ = 220 / 5 = 44 โวลต์'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'การเคลื่อนที่และกฎของนิวตัน',
+            prompt: 'จากกราฟความเร็ว-เวลา (v-t) ของวัตถุที่เคลื่อนที่ในแนวตรง พื้นที่ใต้กราฟในช่วงเวลา t₁ ถึง t₂ แสดงถึงปริมาณทางฟิสิกส์ใด?',
+            choices: ['ความเร่งเฉลี่ย', 'การกระจัด', 'แรงลัพธ์ที่กระทำต่อวัตถุ', 'กำลังเฉลี่ย'],
+            correctIndex: 1,
+            solution: 'ในกราฟความเร็ว-เวลา (v-t): ความชันของกราฟคือความเร่ง ส่วนพื้นที่ใต้กราฟคือการกระจัด (Δx)'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ฟิสิกส์อะตอมและนิวเคลียร์',
+            prompt: 'ธาตุกัมมันตรังสี ²³⁸₉₂U สลายตัวให้อนุภาคแอลฟา (⁴₂He) ออกมา 1 ตัว นิวเคลียสใหม่ที่เกิดขึ้นจะมีเลขมวลและเลขอะตอมเท่าใด?',
+            choices: ['เลขมวล 234 เลขอะตอม 90', 'เลขมวล 234 เลขอะตอม 92', 'เลขมวล 238 เลขอะตอม 93', 'เลขมวล 236 เลขอะตอม 90'],
+            correctIndex: 0,
+            solution: 'การสลายให้อนุภาคแอลฟา (⁴₂He) ทำให้เลขมวลลดลง 4 และเลขอะตอมลดลง 2:\n• เลขมวลใหม่ = 238 - 4 = 234\n• เลขอะตอมใหม่ = 92 - 2 = 90 (ธาตุทอเรียม ²³⁴₉₀Th)'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'งาน พลังงาน และโมเมนตัม',
+            prompt: 'ปั้นจั่นเครื่องหนึ่งยกวัตถุมวล 500 กิโลกรัม ขึ้นสูง 12 เมตร ในแนวดิ่งด้วยอัตราเร็วคงตัว ใช้เวลา 30 วินาที กำลังเฉลี่ยของปั้นจั่นเครื่องนี้มีค่ากี่วัตต์ (กำหนด g = 10 m/s²)?',
+            choices: ['1,500 วัตต์', '2,000 วัตต์', '3,000 วัตต์', '6,000 วัตต์'],
+            correctIndex: 1,
+            solution: 'งานในการยกวัตถุ W = mgh = 500 × 10 × 12 = 60,000 จูล\n• กำลังเฉลี่ย P = W / t = 60,000 / 30 = 2,000 วัตต์'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'คลื่น เสียง และแสง',
+            prompt: 'ปรากฏการณ์รุ้งกินน้ำบนท้องฟ้าหลังฝนตก เกิดจากสมบัติทางแสงใดบ้างของแสงอาทิตย์เมื่อผ่านหยดน้ำฝน?',
+            choices: [
+              'การเลี้ยวเบนและการแทรกสอดเท่านั้น',
+              'การหักเห การกระจายแสง และการสะท้อนกลับหมดภายในหยดน้ำ',
+              'โพลาไรเซชันและการดูดกลืนแสง',
+              'การแทรกสอดและการสั่นพ้อง'
+            ],
+            correctIndex: 1,
+            solution: 'รุ้งกินน้ำเกิดจากแสงขาวหักเหและกระจายแสงออกเป็น 7 สีเมื่อเข้าสู่หยดน้ำ แล้วเกิดการสะท้อนกลับหมดที่ผิวด้านหลังของหยดน้ำ ก่อนหักเหกลับออกมาสู่สายตาผู้สังเกต'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ไฟฟ้าและแม่เหล็ก',
+            prompt: 'ตัวเก็บประจุขนาด 4 ไมโครฟารัด ต่อเข้ากับแหล่งจ่ายไฟตรง 100 โวลต์ พลังงานไฟฟ้าที่สะสมในตัวเก็บประจุมีค่าเท่าใด?',
+            choices: ['0.02 จูล', '0.04 จูล', '0.20 จูล', '200 จูล'],
+            correctIndex: 0,
+            solution: 'พลังงานสะสมในตัวเก็บประจุ U = ½CV²\n• U = ½ × (4 × 10⁻⁶) × (100)² = 2 × 10⁻⁶ × 10⁴ = 2 × 10⁻² = 0.02 จูล'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'การเคลื่อนที่และกฎของนิวตัน',
+            prompt: 'ยิงวัตถุออกไปในแนวระดับจากหน้าผาสูงด้วยความเร็วต้น 15 เมตรต่อวินาที ถ้าไม่คิดแรงต้านอากาศ เมื่อเวลาผ่านไป 2 วินาที องค์ประกอบความเร็วในแนวระดับของวัตถุจะมีค่าเท่าใด?',
+            choices: ['0 m/s', '15 m/s', '20 m/s', '25 m/s'],
+            correctIndex: 1,
+            solution: 'ในการเคลื่อนที่แบบโพรเจกไทล์ (ไม่คิดแรงต้านอากาศ) ไม่มีความเร่งในแนวระดับ (aₓ = 0) ดังนั้นความเร็วในแนวระดับจึงคงตัวเท่ากับความเร็วต้น uₓ = 15 m/s ตลอดการเคลื่อนที่'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'ฟิสิกส์อะตอมและนิวเคลียร์',
+            prompt: 'ปฏิกิริยานิวเคลียร์ที่เกิดขึ้นบนดวงอาทิตย์และดาวฤกษ์ ซึ่งหลอมรวมนิวเคลียสของธาตุเบาเช่นไฮโดรเจนให้กลายเป็นฮีเลียมพร้อมปลดปล่อยพลังงานมหาศาล เรียกว่าปฏิกิริยาใด?',
+            choices: ['นิวเคลียร์ฟิชชัน (Nuclear Fission)', 'นิวเคลียร์ฟิวชัน (Nuclear Fusion)', 'การสลายตัวให้อนุภาคบีตา', 'ปฏิกิริยาโฟโตเคมี'],
+            correctIndex: 1,
+            solution: 'นิวเคลียร์ฟิวชัน (Nuclear Fusion) คือปฏิกิริยาการหลอมรวมนิวเคลียสของธาตุเบาเข้าด้วยกันเป็นธาตุที่หนักขึ้น ซึ่งเกิดขึ้นที่แกนกลางของดวงอาทิตย์'
+          }
+        ]
+      },
+      {
+        id: 'chem',
+        code: 'NETSAT 203',
+        name: 'ความฉลาดรู้เฉพาะด้านเคมี',
+        shortName: 'เคมี (Chemistry)',
+        subtitle: 'เจาะลึกโครงสร้างอะตอม พันธะเคมี ปริมาณสารสัมพันธ์ อัตรา สมดุล กรด-เบส และเคมีอินทรีย์',
+        icon: 'flask-conical',
+        color: 'from-violet-600 to-purple-600',
+        badgeBg: 'bg-violet-50 text-violet-700 border-violet-200',
+        iconBg: 'bg-violet-100 text-violet-600',
+        recommendedTime: '45 นาที',
+        trendSummary: 'เน้นการเชื่อมโยงสมบัติระดับอนุภาคกับสมบัติมหภาค การคำนวณปริมาณสารสัมพันธ์ในอุตสาหกรรมและสิ่งแวดล้อม กรด-เบสและบัฟเฟอร์ในเลือด เคมีไฟฟ้า (แบตเตอรี่ลิเทียมไอออน) และหมู่ฟังก์ชันเคมีอินทรีย์',
+        topics: ['โครงสร้างอะตอมและพันธะเคมี', 'ปริมาณสารสัมพันธ์และแก๊ส', 'อัตราการเกิดปฏิกิริยาและสมดุลเคมี', 'กรด-เบส และเคมีไฟฟ้า', 'เคมีอินทรีย์และพอลิเมอร์'],
+        questions: [
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'โครงสร้างอะตอมและพันธะเคมี',
+            prompt: 'ธาตุสมมติ X มีเลขอะตอม 17 และเลขมวล 35 เมื่อธาตุ X รับอิเล็กตรอนเข้ามา 1 ตัว กลายเป็นไอออน X⁻ จะมีจำนวนโปรตอน นิวตรอน และอิเล็กตรอน ตามลำดับเท่าใด?',
+            choices: ['17, 18, 17', '17, 18, 18', '18, 17, 18', '17, 35, 18'],
+            correctIndex: 1,
+            solution: 'จาก ³⁵₁₇X⁻: โปรตอน = 17, นิวตรอน = 35 - 17 = 18 และอิเล็กตรอน = 17 + 1 = 18'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'อัตราการเกิดปฏิกิริยาและสมดุลเคมี',
+            prompt: 'การกระทำในข้อใดช่วยเพิ่มอัตราการเกิดปฏิกิริยาระหว่างผงแคลเซียมคาร์บอเนต (CaCO₃) กับสารละลายกรดไฮโดรคลอริก (HCl) ได้ดีที่สุด?',
+            choices: [
+              'ลดอุณหภูมิของสารละลายกรดลง 10 องศาเซลเซียส',
+              'เปลี่ยนจากผง CaCO₃ เป็นก้อนหินปูนขนาดใหญ่ที่มีมวลเท่าเดิม',
+              'เติมตัวเร่งปฏิกิริยาที่เหมาะสมและเพิ่มความเข้มข้นของกรด HCl',
+              'เติมน้ำกลั่นลงในสารละลายกรด HCl เพื่อเพิ่มปริมาตร'
+            ],
+            correctIndex: 2,
+            solution: 'การเพิ่มความเข้มข้นของสารตั้งต้นและเติมตัวเร่งปฏิกิริยา (ช่วยลดพลังงานก่อกัมมันต์ Eₐ) ทำให้อัตราการเกิดปฏิกิริยาเพิ่มขึ้นอย่างชัดเจน'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'อัตราการเกิดปฏิกิริยาและสมดุลเคมี',
+            prompt: 'พิจารณาระบบสมดุลของปฏิกิริยาดูดความร้อน:  N₂O₄(g) ⇌ 2NO₂(g)   (ΔH > 0)\nหากต้องการให้ระบบเกิดแก๊ส NO₂ เพิ่มมากขึ้น ควรปรับสภาวะอย่างไร?',
+            choices: [
+              'เพิ่มความดันของระบบ',
+              'ลดอุณหภูมิของระบบ',
+              'เพิ่มอุณหภูมิของระบบ',
+              'เติมแก๊สเฉื่อยฮีเลียมโดยรักษาปริมาตรคงที่'
+            ],
+            correctIndex: 2,
+            solution: 'ปฏิกิริยาเป็นแบบดูดความร้อน (ΔH > 0) ตามหลักเลอชาเตอลิเอ เมื่อเพิ่มอุณหภูมิ ระบบจะปรับตัวไปข้างหน้าเพื่อดูดความร้อน ทำให้เกิดแก๊ส NO₂ เพิ่มขึ้น'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'โครงสร้างอะตอมและพันธะเคมี',
+            prompt: 'สารประกอบในข้อใดมีแรงยึดเหนี่ยวระหว่างโมเลกุลเป็น "พันธะไฮโดรเจน" (Hydrogen Bond) ส่งผลให้มีจุดเดือดสูงกว่าสารอื่นที่มีมวลโมเลกุลใกล้เคียงกัน?',
+            choices: ['CH₄ (มีเทน)', 'H₂O (น้ำ)', 'HCl (ไฮโดรเจนคลอไรด์)', 'CO₂ (คาร์บอนไดออกไซด์)'],
+            correctIndex: 1,
+            solution: 'พันธะไฮโดรเจนเกิดระหว่าง H ที่ต่อกับอะตอม F, O หรือ N ซึ่งในตัวเลือกมีเพียง H₂O เท่านั้นที่เกิดพันธะไฮโดรเจนระหว่างโมเลกุลได้'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'เคมีอินทรีย์และพอลิเมอร์',
+            prompt: 'สารอินทรีย์มีสูตรโครงสร้างเป็น CH₃-CH₂-COOH สารชนิดนี้จัดเป็นสารประกอบประเภทใดและมีสมบัติความเป็นกรด-เบสอย่างไร?',
+            choices: [
+              'แอลกอฮอล์ มีสมบัติเป็นกลาง',
+              'เอสเทอร์ มีกลิ่นหอมระเหยง่าย',
+              'กรดคาร์บอกซิลิก มีสมบัติเป็นกรดอ่อน',
+              'คีโตน มีสมบัติเป็นเบสอ่อน'
+            ],
+            correctIndex: 2,
+            solution: 'หมู่ฟังก์ชัน -COOH คือหมู่คาร์บอกซิล จัดเป็นกรดคาร์บอกซิลิก (กรดโพรพาโนอิก) ซึ่งมีสมบัติเป็นกรดอ่อน'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ปริมาณสารสัมพันธ์และแก๊ส',
+            prompt: 'เผาไหม้แก๊สมีเทน (CH₄) จำนวน 2 โมล อย่างสมบูรณ์กับแก๊สออกซิเจนมากเกินพอตามสมการ: CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g) จะเกิดแก๊สคาร์บอนไดออกไซด์ (CO₂) กี่กรัม (มวลโมเลกุล CO₂ = 44 g/mol)?',
+            choices: ['22 กรัม', '44 กรัม', '88 กรัม', '176 กรัม'],
+            correctIndex: 2,
+            solution: 'อัตราส่วนโมล CH₄ : CO₂ = 1 : 1 ดังนั้นใช้ CH₄ 2 โมล จะเกิด CO₂ 2 โมล\n• มวล CO₂ = 2 mol × 44 g/mol = 88 กรัม'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'กรด-เบส และเคมีไฟฟ้า',
+            prompt: 'สารละลายกรดแก่ HCl เข้มข้น 0.01 โมลต่อลิตร (แตกตัวได้ 100%) จะมีค่า pH ที่อุณหภูมิ 25 °C เท่ากับข้อใด?',
+            choices: ['1.0', '2.0', '12.0', '13.0'],
+            correctIndex: 1,
+            solution: 'HCl เป็นกรดแก่ แตกตัวสมบูรณ์ให้ [H₃O⁺] = 0.01 = 10⁻² mol/L\n• pH = -log[H₃O⁺] = -log(10⁻²) = 2.0'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'ปริมาณสารสัมพันธ์และแก๊ส',
+            prompt: 'บรรจุแก๊สอุดมคติชนิดหนึ่งในกระบอกสูบปริมาตร 4 ลิตร ที่ความดัน 1 บรรยากาศ หากกดลูกสูบให้ปริมาตรลดลงเหลือ 2 ลิตร โดยรักษาอุณหภูมิคงที่ ความดันของแก๊สภายในกระบอกสูบจะเป็นกี่บรรยากาศ?',
+            choices: ['0.5 บรรยากาศ', '1.0 บรรยากาศ', '2.0 บรรยากาศ', '4.0 บรรยากาศ'],
+            correctIndex: 2,
+            solution: 'ตามกฎของบอยล์ (อุณหภูมิและจำนวนโมลคงที่): P₁V₁ = P₂V₂\n• (1)(4) = P₂(2) ⇒ P₂ = 2.0 บรรยากาศ'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'กรด-เบส และเคมีไฟฟ้า',
+            prompt: 'พิจารณาปฏิกิริยารีดอกซ์:  Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)\nสารใดทำหน้าที่เป็น "ตัวรีดิวซ์" (Reducing agent)?',
+            choices: ['Zn(s)', 'Cu²⁺(aq)', 'Zn²⁺(aq)', 'Cu(s)'],
+            correctIndex: 0,
+            solution: 'Zn(s) มีเลขออกซิเดชันเพิ่มขึ้นจาก 0 เป็น +2 (เกิดปฏิกิริยาออกซิเดชัน จ่ายอิเล็กตรอนให้ Cu²⁺) ดังนั้น Zn(s) จึงทำหน้าที่เป็น "ตัวรีดิวซ์"'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'โครงสร้างอะตอมและพันธะเคมี',
+            prompt: 'โมเลกุลของแก๊สคาร์บอนไดออกไซด์ (CO₂) มีรูปร่างโมเลกุลและสภาพขั้วของโมเลกุลตรงกับข้อใด?',
+            choices: [
+              'มุมงอ และเป็นโมเลกุลมีขั้ว',
+              'เส้นตรง และเป็นโมเลกุลไม่มีขั้ว',
+              'สามเหลี่ยมแบนราบ และเป็นโมเลกุลไม่มีขั้ว',
+              'พีระมิดฐานสามเหลี่ยม และเป็นโมเลกุลมีขั้ว'
+            ],
+            correctIndex: 1,
+            solution: 'CO₂ (O=C=O) อะตอมกลาง C ไม่มีอิเล็กตรอนคู่โดดเดี่ยว มีรูปร่างเป็น "เส้นตรง" (มุมพันธะ 180°) สภาพขั้วของพันธะสองข้างหักล้างกันหมด จึงเป็นโมเลกุลไม่มีขั้ว'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'เคมีอินทรีย์และพอลิเมอร์',
+            prompt: 'ปฏิกิริยาการเกิดเอสเทอร์ (Esterification) ซึ่งให้สารที่มีกลิ่นหอมคล้ายผลไม้ เกิดจากการทำปฏิกิริยาระหว่างสารอินทรีย์คู่ใด โดยมีกรดซัลฟิวริกเข้มข้นเป็นตัวเร่ง?',
+            choices: [
+              'แอลเคน กับ แอลคีน',
+              'กรดคาร์บอกซิลิก กับ แอลกอฮอล์',
+              'แอลดีไฮด์ กับ คีโตน',
+              'เอมีน กับ แอลไคน์'
+            ],
+            correctIndex: 1,
+            solution: 'กรดคาร์บอกซิลิก + แอลกอฮอล์ ⇌ เอสเทอร์ + น้ำ (ปฏิกิริยาเอสเทอริฟิเคชัน)'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'อัตราการเกิดปฏิกิริยาและสมดุลเคมี',
+            prompt: 'ค่าคงที่สมดุล (K) ของปฏิกิริยาเคมีชนิดหนึ่งมีค่าเท่ากับ 1.5 × 10⁸ ที่อุณหภูมิ 25 °C ข้อมูลนี้บ่งบอกถึงสิ่งใด ณ ภาวะสมดุล?',
+            choices: [
+              'ปฏิกิริยาเกิดไปข้างหน้าได้น้อยมาก เหลือสารตั้งต้นเป็นส่วนใหญ่',
+              'ปฏิกิริยาเกิดไปข้างหน้าได้ดีมาก มีผลิตภัณฑ์เกิดขึ้นมากกว่าสารตั้งต้นอย่างมหาศาล',
+              'ความเข้มข้นของสารตั้งต้นและผลิตภัณฑ์เท่ากันพอดี',
+              'ปฏิกิริยาไม่เกิดการเปลี่ยนแปลงใดๆ เลย'
+            ],
+            correctIndex: 1,
+            solution: 'ค่า K = [ผลิตภัณฑ์] / [สารตั้งต้น] เมื่อ K มีค่าสูงมาก (10⁸) แสดงว่าที่สมดุลมีความเข้มข้นของผลิตภัณฑ์สูงกว่าสารตั้งต้นมาก'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'ปริมาณสารสัมพันธ์และแก๊ส',
+            prompt: 'สารประกอบไฮโดรคาร์บอนชนิดหนึ่งประกอบด้วยธาตุคาร์บอนร้อยละ 80 และไฮโดรเจนร้อยละ 20 โดยมวล สูตรเอมพิริคัล (สูตรอย่างง่าย) ของสารนี้คือข้อใด (มวลอะตอม C = 12, H = 1)?',
+            choices: ['CH', 'CH₂', 'CH₃', 'C₂H₅'],
+            correctIndex: 2,
+            solution: 'อัตราส่วนโดยโมล C : H = (80/12) : (20/1) = 6.67 : 20\n• หารด้วยตัวเลขที่น้อยที่สุด (6.67) จะได้ 1 : 3 ดังนั้นสูตรเอมพิริคัลคือ CH₃'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'กรด-เบส และเคมีไฟฟ้า',
+            prompt: 'ระบบบัฟเฟอร์หลักที่ทำหน้าที่รักษาค่า pH ของเลือดมนุษย์ให้อยู่ในช่วงประมาณ 7.35–7.45 คือคู่สารใด?',
+            choices: ['HCl / Cl⁻', 'H₂CO₃ / HCO₃⁻', 'NaOH / Na⁺', 'H₂SO₄ / SO₄²⁻'],
+            correctIndex: 1,
+            solution: 'ระบบบัฟเฟอร์กรดคาร์บอนิก-ไฮโดรเจนคาร์บอเนตไอออน (H₂CO₃ / HCO₃⁻) เป็นกลไกหลักในการรักษาสมดุลกรด-เบสในเลือด'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'เคมีอินทรีย์และพอลิเมอร์',
+            prompt: 'พลาสติกพอลิเอทิลีนเทเรฟทาเลต (PET) ที่นำมาผลิตขวดน้ำดื่มใส จัดเป็นพอลิเมอร์ประเภทใดเมื่อจำแนกตามการเปลี่ยนแปลงเมื่อได้รับความร้อน?',
+            choices: [
+              'เทอร์โมพลาสติก (Thermoplastic) สามารถหลอมเหลวและนำกลับมาขึ้นรูปใหม่ได้',
+              'พลาสติกเทอร์โมเซต (Thermosetting) แข็งตัวถาวรไม่สามารถหลอมซ้ำได้',
+              'อีลาสโตเมอร์ (Elastomer) ยืดหยุ่นสูงคล้ายยางธรรมชาติ',
+              'พอลิเมอร์อนินทรีย์'
+            ],
+            correctIndex: 0,
+            solution: 'ขวดพลาสติก PET มีโครงสร้างแบบโซ่ตรง เมื่อได้รับความร้อนจะอ่อนตัวหลอมเหลวและนำมารีไซเคิลขึ้นรูปใหม่ได้ จัดเป็นเทอร์โมพลาสติก'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'โครงสร้างอะตอมและพันธะเคมี',
+            prompt: 'จัดเรียงอิเล็กตรอนของอะตอมธาตุแคลเซียม (₂₀Ca) ในสถานะพื้นได้ดังข้อใด?',
+            choices: ['2, 8, 10', '2, 8, 8, 2', '2, 8, 9, 1', '2, 10, 8'],
+            correctIndex: 1,
+            solution: 'ธาตุ ₂₀Ca มีอิเล็กตรอน 20 ตัว จัดเรียงตามระดับพลังงานหลักได้เป็น 2, 8, 8, 2 (อยู่หมู่ 2 คาบที่ 4)'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'อัตราการเกิดปฏิกิริยาและสมดุลเคมี',
+            prompt: 'ตัวเร่งปฏิกิริยา (Catalyst) ช่วยทำให้ปฏิกิริยาเคมีเกิดเร็วขึ้นโดยอาศัยกลไกใด?',
+            choices: [
+              'เพิ่มพลังงานจลน์เฉลี่ยของโมเลกุลสารตั้งต้น',
+              'เปลี่ยนเส้นทางการเกิดปฏิกิริยาใหม่ที่มีพลังงานก่อกัมมันต์ (Eₐ) ต่ำลง',
+              'เพิ่มความเข้มข้นของผลิตภัณฑ์ที่สมดุล',
+              'เปลี่ยนปฏิกิริยาดูดความร้อนให้กลายเป็นปฏิกิริยาคายความร้อน'
+            ],
+            correctIndex: 1,
+            solution: 'ตัวเร่งปฏิกิริยาสร้างกลไกใหม่ที่มีพลังงานก่อกัมมันต์ (Eₐ) ต่ำลง ทำให้มีอนุภาคที่มีพลังงานสูงพอจะเกิดปฏิกิริยาได้มากขึ้น'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'กรด-เบส และเคมีไฟฟ้า',
+            prompt: 'ในการชุบช้อนเหล็กด้วยโลหะเงินโดยใช้เซลล์อิเล็กโทรลิติก ควรต่อช้อนเหล็กเข้ากับขั้วใดของแหล่งกำเนิดไฟฟ้ากระแสตรง?',
+            choices: [
+              'ต่อเข้ากับขั้วบวก (แอโนด) เพื่อให้เกิดปฏิกิริยาออกซิเดชัน',
+              'ต่อเข้ากับขั้วลบ (แคโทด) เพื่อให้ Ag⁺ มารับอิเล็กตรอนเคลือบผิวช้อน',
+              'ต่อเข้ากับขั้วใดก็ได้ผลเหมือนกัน',
+              'ไม่ต้องต่อแหล่งกำเนิดไฟฟ้าเพราะเกิดขึ้นได้เอง'
+            ],
+            correctIndex: 1,
+            solution: 'ในการชุบโลหะด้วยไฟฟ้า ชิ้นงานที่ต้องการชุบ (ช้อนเหล็ก) ต้องต่อกับขั้วลบ (แคโทด) เพื่อให้ไอออนของโลหะ (Ag⁺) มารับอิเล็กตรอนเกิดเป็นโลหะเงินเกาะติดผิว'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'เคมีอินทรีย์และพอลิเมอร์',
+            prompt: 'สารละลายโบรมีนในคาร์บอนเตตระคลอไรด์ (Br₂/CCl₄) ซึ่งมีสีน้ำตาลแดง จะฟอกจางสีได้อย่างรวดเร็วในที่มืดเมื่อทำปฏิกิริยากับสารในข้อใด?',
+            choices: ['เฮกเซน (C₆H₁₄)', 'ไซโคลเฮกเซน (C₆H₁₂)', 'เฮกซีน (C₆H₁₂)', 'เบนซีน (C₆H₆)'],
+            correctIndex: 2,
+            solution: 'เฮกซีน (Hexene) เป็นสารประกอบแอลคีนที่มีพันธะคู่ (C=C) จึงเกิดปฏิกิริยาการเติมกับโบรมีนในที่มืดได้อย่างรวดเร็ว ทำให้สีน้ำตาลแดงจางหายไปทันที'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ปริมาณสารสัมพันธ์และแก๊ส',
+            prompt: 'ต้องการเตรียมสารละลายเกลือแกง (NaCl) เข้มข้น 0.2 โมลต่อลิตร ปริมาตร 500 มิลลิลิตร จากสารละลาย NaCl เข้มข้น 2.0 โมลต่อลิตร จะต้องปิเปตสารละลายเข้มข้นเริ่มต้นมากี่มิลลิลิตร?',
+            choices: ['25 มิลลิลิตร', '50 มิลลิลิตร', '100 มิลลิลิตร', '250 มิลลิลิตร'],
+            correctIndex: 1,
+            solution: 'ใช้สูตรการเจือจางสารละลาย C₁V₁ = C₂V₂\n• (2.0)(V₁) = (0.2)(500) ⇒ 2V₁ = 100 ⇒ V₁ = 50 มิลลิลิตร'
+          }
+        ]
+      },
+      {
+        id: 'bio',
+        code: 'NETSAT 204',
+        name: 'ความฉลาดรู้เฉพาะด้านชีววิทยา',
+        shortName: 'ชีววิทยา (Biology)',
+        subtitle: 'วัดความเข้าใจกลไกระดับเซลล์ สรีรวิทยามนุษย์ พันธุศาสตร์ วิวัฒนาการ และระบบนิเวศ',
+        icon: 'dna',
+        color: 'from-rose-500 to-pink-600',
+        badgeBg: 'bg-rose-50 text-rose-700 border-rose-200',
+        iconBg: 'bg-rose-100 text-rose-600',
+        recommendedTime: '40 นาที',
+        trendSummary: 'เน้นการวิเคราะห์การทดลองทางสรีรวิทยา กลไกการรักษาดุลยภาพ (Homeostasis) การสังเคราะห์ด้วยแสงและหายใจระดับเซลล์ พันธุศาสตร์โมเลกุล (PCR, CRISPR) และความหลากหลายทางชีวภาพ',
+        topics: ['เซลล์และการลำเลียงสาร', 'เมแทบอลิซึมและการสังเคราะห์ด้วยแสง', 'ระบบสรีรวิทยาและดุลยภาพมนุษย์', 'พันธุศาสตร์และเทคโนโลยีชีวภาพ', 'วิวัฒนาการและระบบนิเวศ'],
+        questions: [
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'เซลล์และการลำเลียงสาร',
+            prompt: 'หากนำเซลล์เม็ดเลือดแดงของมนุษย์ไปแช่ในสารละลายที่มีความเข้มข้นสูงกว่าภายในเซลล์ (Hypertonic solution) จะเกิดการเปลี่ยนแปลงอย่างไรกับเซลล์?',
+            choices: [
+              'น้ำออสโมซิสเข้าสู่เซลล์ ทำให้เซลล์เต่งและแตกออก',
+              'น้ำออสโมซิสออกจากเซลล์ ทำให้เซลล์เหี่ยว (Crenation)',
+              'น้ำเคลื่อนที่เข้าและออกในอัตราเท่ากัน เซลล์คงรูปเดิม',
+              'ผนังเซลล์ช่วยป้องกันไม่ให้เซลล์เปลี่ยนแปลงรูปร่าง'
+            ],
+            correctIndex: 1,
+            solution: 'สารละลาย Hypertonic มีความเข้มข้นสูงกว่าภายในเซลล์ น้ำจึงออสโมซิสออกจากเซลล์เม็ดเลือดแดง ทำให้เซลล์เหี่ยว (Crenation)'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ระบบสรีรวิทยาและดุลยภาพมนุษย์',
+            prompt: 'ฮอร์โมนอินซูลิน (Insulin) ที่สร้างจากตับอ่อนมีบทบาทสำคัญอย่างไรในการรักษาดุลยภาพของร่างกาย?',
+            choices: [
+              'กระตุ้นการสลายไกลโคเจนในตับให้เป็นกลูโคสเข้าสู่กระแสเลือด',
+              'กระตุ้นให้เซลล์ตับและกล้ามเนื้อนำกลูโคสจากเลือดเข้าไปเก็บในรูปไกลโคเจน',
+              'เร่งอัตราการเผาผลาญพลังงานพื้นฐานของร่างกาย',
+              'กระตุ้นการดูดกลับน้ำที่ท่อหน่วยไตเมื่อร่างกายขาดน้ำ'
+            ],
+            correctIndex: 1,
+            solution: 'อินซูลินหลั่งจากเบตาเซลล์ของตับอ่อนเมื่อน้ำตาลในเลือดสูง ทำหน้าที่กระตุ้นให้เซลล์ตับและกล้ามเนื้อดูดซึมกลูโคสไปเก็บสะสมในรูปไกลโคเจน'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'เมแทบอลิซึมและการสังเคราะห์ด้วยแสง',
+            prompt: 'แก๊สออกซิเจน (O₂) ที่พืชปลดปล่อยออกมาในกระบวนการสังเคราะห์ด้วยแสง เกิดขึ้นจากขั้นตอนใดและมาจากสารตั้งต้นชนิดใด?',
+            choices: [
+              'วัฏจักรคัลวิน (Calvin cycle) จากการแตกตัวของแก๊สคาร์บอนไดออกไซด์',
+              'ปฏิกิริยาแสง (Light reaction) จากการแตกตัวของโมเลกุลน้ำ (Photolysis)',
+              'การหายใจระดับเซลล์ จากการสลายโมเลกุลของน้ำตาลกลูโคส',
+              'การตรึงคาร์บอน จากเอนไซม์รูบิสโก (RuBisCO)'
+            ],
+            correctIndex: 1,
+            solution: 'แก๊ส O₂ เกิดในขั้นตอนปฏิกิริยาแสง (Light reaction) จากการแตกตัวของโมเลกุลน้ำ (H₂O) ด้วยพลังงานแสง (Photolysis)'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'วิวัฒนาการและระบบนิเวศ',
+            prompt: 'ในห่วงโซ่อาหารหนึ่ง: ข้าว → ตั๊กแตน → กบ → งู หากต้นข้าวมีพลังงานสะสมอยู่ 10,000 กิโลแคลอรี ตามกฎ 10 เปอร์เซ็นต์ (10% Law) งูจะได้รับพลังงานถ่ายทอดมาประมาณเท่าใด?',
+            choices: ['1,000 กิโลแคลอรี', '100 กิโลแคลอรี', '10 กิโลแคลอรี', '1 กิโลแคลอรี'],
+            correctIndex: 2,
+            solution: 'ข้าว (10,000) → ตั๊กแตน (1,000) → กบ (100) → งู (10 กิโลแคลอรี)'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'เซลล์และการลำเลียงสาร',
+            prompt: 'ออร์แกเนลล์ใดทำหน้าที่หลักในการสร้างพลังงาน ATP ให้แก่เซลล์ยูแคริโอตผ่านกระบวนการหายใจระดับเซลล์แบบใช้ออกซิเจน?',
+            choices: ['ไรโบโซม (Ribosome)', 'กอลจิบอดี (Golgi body)', 'ไมโทคอนเดรีย (Mitochondria)', 'ไลโซโซม (Lysosome)'],
+            correctIndex: 2,
+            solution: 'ไมโทคอนเดรีย (Mitochondria) เป็นแหล่งเกิดวัฏจักรเครบส์และการถ่ายทอดอิเล็กตรอนเพื่อสร้าง ATP'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'พันธุศาสตร์และเทคโนโลยีชีวภาพ',
+            prompt: 'ในการเพิ่มปริมาณดีเอ็นเอในหลอดทดลองด้วยเทคนิค PCR (Polymerase Chain Reaction) เหตุใดจึงต้องใช้เอนไซม์ Taq DNA polymerase ที่สกัดจากแบคทีเรียทนร้อน?',
+            choices: [
+              'เพราะเอนไซม์นี้สามารถตัดสายดีเอ็นเอได้อย่างจำเพาะเจาะจง',
+              'เพราะเอนไซม์นี้ไม่เสียสภาพธรรมชาติ (Denature) ที่อุณหภูมิสูงประมาณ 95 °C ในขั้นตอนแยกสายดีเอ็นเอ',
+              'เพราะเอนไซม์นี้ทำงานได้ดีที่สุดที่อุณหภูมิ 4 °C',
+              'เพราะเอนไซม์นี้ทำหน้าที่เชื่อมสายดีเอ็นเอเข้ากับพลาสมิด'
+            ],
+            correctIndex: 1,
+            solution: 'ขั้นตอน Denaturation ใน PCR ต้องใช้อุณหภูมิสูง ~95 °C เพื่อแยกสายดีเอ็นเอคู่ เอนไซม์ Taq DNA polymerase จากแบคทีเรีย Thermus aquaticus จึงทนความร้อนสูงได้โดยไม่เสียสภาพ'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'ระบบสรีรวิทยาและดุลยภาพมนุษย์',
+            prompt: 'เมื่อร่างกายสูญเสียน้ำมากจากการออกกำลังกายอย่างหนัก ต่อมใต้สมองส่วนหลังจะหลั่งฮอร์โมนใดเพิ่มขึ้นเพื่อกระตุ้นให้ท่อหน่วยไตดูดน้ำกลับเข้าสู่กระแสเลือดมากขึ้น?',
+            choices: ['ฮอร์โมน ADH (Antidiuretic hormone)', 'ฮอร์โมนกลูคากอน (Glucagon)', 'ฮอร์โมนไทรอกซิน (Thyroxine)', 'ฮอร์โมนอะดรีนาลิน (Adrenaline)'],
+            correctIndex: 0,
+            solution: 'ADH (หรือ Vasopressin) หลั่งจากต่อมใต้สมองส่วนหลังเมื่อแรงดันออสโมติกในเลือดสูงขึ้น เพื่อเพิ่มการดูดกลับน้ำที่ท่อขดส่วนท้ายและท่อรวมของหน่วยไต'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'เมแทบอลิซึมและการสังเคราะห์ด้วยแสง',
+            prompt: 'ในกระบวนการหายใจระดับเซลล์แบบใช้ออกซิเจน แก๊สออกซิเจน (O₂) ทำหน้าที่เป็นอะไรในขั้นตอนสุดท้าย?',
+            choices: [
+              'ตัวให้อิเล็กตรอนตัวแรกในวัฏจักรเครบส์',
+              'ตัวรับอิเล็กตรอนตัวสุดท้ายในห่วงโซ่การถ่ายทอดอิเล็กตรอน (Electron transport chain) แล้วรวมกับ H⁺ ได้เป็นน้ำ',
+              'เอนไซม์เร่งปฏิกิริยาในขั้นตอนไกลโคไลซิส',
+              'สารตั้งต้นในการสร้างกรดแลกติก'
+            ],
+            correctIndex: 1,
+            solution: 'O₂ ทำหน้าที่เป็นตัวรับอิเล็กตรอนตัวสุดท้าย (Final electron acceptor) ที่เยื่อหุ้มชั้นในของไมโทคอนเดรีย แล้วรวมกับโปรตอนเกิดเป็นโมเลกุลน้ำ (H₂O)'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'พันธุศาสตร์และเทคโนโลยีชีวภาพ',
+            prompt: 'ชายคนหนึ่งมีหมู่เลือด A และหญิงคนหนึ่งมีหมู่เลือด B ทั้งคู่มีบุตรคนแรกมีหมู่เลือด O โอกาสที่บุตรคนที่สองของครอบครัวนี้จะมีหมู่เลือด AB คิดเป็นเท่าใด?',
+            choices: ['0', '1/4', '1/2', '3/4'],
+            correctIndex: 1,
+            solution: 'มีบุตรหมู่เลือด O (ii) แสดงว่าพ่อมีจีโนไทป์ Iᴬi และแม่มีจีโนไทป์ Iᴮi\n• โอกาสของลูกคือ IᴬIᴮ (AB) = 1/4, Iᴬi (A) = 1/4, Iᴮi (B) = 1/4, ii (O) = 1/4'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'เซลล์และการลำเลียงสาร',
+            prompt: 'การลำเลียงโซเดียมไอออน (Na⁺) ออกนอกเซลล์ประสาท และโพแทสเซียมไอออน (K⁺) เข้าสู่เซลล์ประสาทผ่านโปรตีนตัวพาโดยใช้พลังงานจาก ATP เรียกว่ากระบวนการใด?',
+            choices: ['การแพร่แบบฟาซิลิเทต (Facilitated diffusion)', 'แอกทีฟทรานสปอร์ต (Active transport)', 'ออสโมซิส (Osmosis)', 'เอกโซไซโทซิส (Exocytosis)'],
+            correctIndex: 1,
+            solution: 'Sodium-Potassium pump เป็นการลำเลียงสารต้านความเข้มข้นโดยอาศัยโปรตีนตัวพาและใช้พลังงาน ATP จัดเป็น Active transport'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'ระบบสรีรวิทยาและดุลยภาพมนุษย์',
+            prompt: 'ลิ้นหัวใจไบคัสพิด (Bicuspid valve หรือ Mitral valve) ทำหน้าที่กั้นระหว่างห้องหัวใจคู่ใดเพื่อป้องกันไม่ให้เลือดไหลย้อนกลับ?',
+            choices: [
+              'เอเตรียมขวา และ เวนทริเคิลขวา',
+              'เอเตรียมซ้าย และ เวนทริเคิลซ้าย',
+              'เวนทริเคิลขวา และ หลอดเลือดพัลโมนารีอาร์เตอรี',
+              'เวนทริเคิลซ้าย และ หลอดเลือดเอออร์ตา'
+            ],
+            correctIndex: 1,
+            solution: 'ลิ้นไบคัสพิด (2 แฉก) กั้นระหว่างเอเตรียมซ้ายและเวนทริเคิลซ้าย ส่วนลิ้นไตรคัสพิด (3 แฉก) กั้นระหว่างเอเตรียมขวาและเวนทริเคิลขวา'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'วิวัฒนาการและระบบนิเวศ',
+            prompt: 'ความสัมพันธ์ระหว่าง "แบคทีเรียไรโซเบียมในปมรากถั่ว" กับ "ต้นถั่ว" จัดเป็นความสัมพันธ์รูปแบบใดในระบบนิเวศ?',
+            choices: [
+              'ภาวะพึ่งพากัน (Mutualism: +, +)',
+              'ภาวะอิงอาศัย (Commensalism: +, 0)',
+              'ภาวะปรสิต (Parasitism: +, -)',
+              'ภาวะแก่งแย่งแข่งขัน (Competition: -, -)'
+            ],
+            correctIndex: 0,
+            solution: 'ไรโซเบียมตรึงไนโตรเจนให้ต้นถั่ว ส่วนต้นถั่วให้อาหารและที่อยู่อาศัยแก่แบคทีเรีย ต่างฝ่ายต่างได้ประโยชน์ร่วมกัน (+, +)'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'พันธุศาสตร์และเทคโนโลยีชีวภาพ',
+            prompt: 'ลำดับเบสบนสาย DNA แม่แบบ (Template strand) คือ 3\'-TAC GGA CTA-5\' ลำดับเบสบนสาย mRNA ที่ถอดรหัส (Transcription) ได้จะตรงกับข้อใด?',
+            choices: ['5\'-AUG CCU GAU-3\'', '5\'-ATG CCT GAT-3\'', '3\'-AUG CCU GAU-5\'', '5\'-UAC GGA CUA-3\''],
+            correctIndex: 0,
+            solution: 'การถอดรหัสสร้าง mRNA จากทิศ 5\' ไป 3\' โดยจับคู่เบสคู่สม (A คู่ U, T คู่ A, G คู่ C, C คู่ G):\n• จาก 3\'-TAC GGA CTA-5\' จะได้ 5\'-AUG CCU GAU-3\''
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'เมแทบอลิซึมและการสังเคราะห์ด้วยแสง',
+            prompt: 'พืชกลุ่มใดที่มีกลไกการตรึงคาร์บอนไดออกไซด์ 2 ครั้ง โดยเปิดปากใบรับ CO₂ ในเวลากลางคืนและเก็บสะสมในรูปกรดมาลิก เพื่อลดการสูญเสียน้ำในสภาพแวดล้อมที่แห้งแล้งจัด?',
+            choices: ['พืช C₃ เช่น ข้าวและถั่วเหลือง', 'พืช C₄ เช่น ข้าวโพดและอ้อย', 'พืช CAM เช่น สับปะรดและกระบองเพชร', 'พืชน้ำ เช่น สาหร่ายหางกระรอก'],
+            correctIndex: 2,
+            solution: 'พืช CAM (Crassulacean Acid Metabolism) เช่น กระบองเพชรและสับปะรด ปรับตัวเปิดปากใบในเวลากลางคืนเพื่อลดการคายน้ำ'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'ระบบสรีรวิทยาและดุลยภาพมนุษย์',
+            prompt: 'เซลล์เม็ดเลือดขาวชนิดใดที่มีบทบาทสำคัญในการสร้างแอนติบอดี (Antibody) เพื่อทำลายสิ่งแปลกปลอมหรือเชื้อโรคอย่างจำเพาะเจาะจง?',
+            choices: ['นิวโทรฟิล (Neutrophil)', 'บีลิมโฟไซต์ (B-lymphocyte / Plasma cell)', 'เบโซฟิล (Basophil)', 'อีโอซิโนฟิล (Eosinophil)'],
+            correctIndex: 1,
+            solution: 'เมื่อถูกกระตุ้นด้วยแอนติเจน เซลล์บี (B-lymphocyte) จะพัฒนาเป็นพลาสมาเซลล์ (Plasma cell) เพื่อสร้างแอนติบอดีที่จำเพาะต่อเชื้อโรคนั้น'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'วิวัฒนาการและระบบนิเวศ',
+            prompt: 'โครงสร้างรยางค์คู่หน้าของมนุษย์ ปีกของค้างคาว และครีบของวาฬ ซึ่งมีโครงสร้างกระดูกพื้นฐานคล้ายคลึงกันแต่ทำหน้าที่แตกต่างกัน เรียกว่าโครงสร้างแบบใด?',
+            choices: [
+              'โฮโมโลกัสออร์แกน (Homologous organ)',
+              'แอนะโลกัสออร์แกน (Analogous organ)',
+              'อวัยวะเหลือค้าง (Vestigial organ)',
+              'การคัดเลือกทางเพศ'
+            ],
+            correctIndex: 0,
+            solution: 'Homologous structures มีจุดกำเนิดทางวิวัฒนาการและโครงสร้างพื้นฐานเหมือนกัน แต่ปรับเปลี่ยนไปทำหน้าที่ต่างกันตามสภาพแวดล้อม'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'เซลล์และการลำเลียงสาร',
+            prompt: 'การแบ่งเซลล์แบบไมโอซิส (Meiosis) มีความสำคัญต่อสิ่งมีชีวิตที่สืบพันธุ์แบบอาศัยเพศอย่างไร?',
+            choices: [
+              'เพิ่มจำนวนเซลล์ร่างกายให้มีชุดโครโมโซมเท่าเดิม (2n → 2n)',
+              'ลดจำนวนชุดโครโมโซมลงครึ่งหนึ่ง (2n → n) และเกิด Crossing over ทำให้เกิดความแปรผันทางพันธุกรรม',
+              'ซ่อมแซมเนื้อเยื่อที่สึกหรอในร่างกาย',
+              'ทำให้เซลล์ลูกทุกเซลล์มีพันธุกรรมเหมือนกันทุกประการ'
+            ],
+            correctIndex: 1,
+            solution: 'ไมโอซิสสร้างเซลล์สืบพันธุ์ที่มีโครโมโซมลดลงครึ่งหนึ่ง (n) เพื่อรักษาจำนวนโครโมโซมให้คงที่เมื่อปฏิสนธิ และมี Crossing over สร้างความหลากหลายทางพันธุกรรม'
+          },
+          {
+            yearRef: 'อิงแนว 2567',
+            topic: 'ระบบสรีรวิทยาและดุลยภาพมนุษย์',
+            prompt: 'การย่อยไขมันส่วนใหญ่ในทางเดินอาหารของมนุษย์เกิดขึ้นที่อวัยวะใด?',
+            choices: ['ช่องปาก โดยเอนไซม์อะไมเลส', 'กระเพาะอาหาร โดยเอนไซม์เพปซิน', 'ลำไส้เล็กส่วนต้น (Duodenum) โดยน้ำดีและเอนไซม์ไลเพส', 'ลำไส้ใหญ่ โดยแบคทีเรียประจำถิ่น'],
+            correctIndex: 2,
+            solution: 'ไขมันถูกน้ำดีจากตับทำให้แตกตัวเป็นหยดเล็กๆ (Emulsification) แล้วจึงถูกเอนไซม์ไลเพส (Lipase) จากตับอ่อนย่อยทางเคมีที่ลำไส้เล็กส่วนต้น'
+          },
+          {
+            yearRef: 'อิงแนว 2568',
+            topic: 'พันธุศาสตร์และเทคโนโลยีชีวภาพ',
+            prompt: 'กลุ่มอาการดาวน์ (Down syndrome) เกิดจากความผิดปกติทางพันธุกรรมในลักษณะใด?',
+            choices: [
+              'การขาดหายไปของโครโมโซมเพศ X 1 แท่ง (45, XO)',
+              'การเกินมาของโครโมโซมคู่ที่ 21 เป็น 3 แท่ง (Trisomy 21)',
+              'การกลายพันธุ์ระดับยีนบนโครโมโซมคู่ที่ 11',
+              'การเกินมาของโครโมโซมเพศ X ในเพศชาย (47, XXY)'
+            ],
+            correctIndex: 1,
+            solution: 'Down syndrome เกิดจากความผิดปกติของจำนวนออโตโซมคู่ที่ 21 เกินมา 1 แท่ง (รวมมีโครโมโซม 47 แท่ง)'
+          },
+          {
+            yearRef: 'อิงแนว 2569',
+            topic: 'วิวัฒนาการและระบบนิเวศ',
+            prompt: 'การเปลี่ยนแปลงแทนที่ทางนิเวศวิทยาแบบปฐมภูมิ (Primary succession) แตกต่างจากแบบทุติยภูมิ (Secondary succession) อย่างไร?',
+            choices: [
+              'แบบปฐมภูมิเริ่มจากพื้นที่ที่เคยมีสิ่งมีชีวิตอาศัยอยู่มาก่อนเช่นพื้นที่ไฟป่า',
+              'แบบปฐมภูมิเริ่มจากพื้นที่ที่ไม่มีสิ่งมีชีวิตและไม่มีดินมาก่อน เช่น ลานหินหรือเกาะภูเขาไฟเกิดใหม่',
+              'แบบทุติยภูมิใช้ระยะเวลานานกว่าแบบปฐมภูมิหลายพันปี',
+              'แบบปฐมภูมิไม่มีสิ่งมีชีวิตบุกเบิก (Pioneer species) เช่น ไลเคน'
+            ],
+            correctIndex: 1,
+            solution: 'Primary succession เริ่มต้นในพื้นที่ว่างเปล่าที่ไม่เคยมีสิ่งมีชีวิตและชั้นดินมาก่อน โดยมีไลเคนและมอสส์เป็นผู้บุกเบิกกลุ่มแรก'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE
+    // =========================================================================
+    let state = {
+      selectedSubjectId: null,
+      currentSubject: null,
+      currentQuestionIndex: 0,
+      userAnswers: [],
+      flaggedQuestions: [],
+      timerInterval: null,
+      elapsedSeconds: 0,
+      examHistory: [],
+      lastRecord: null,
+      quizQuestions: []
+    };
+
+    const THAI_CHOICE_LABELS = ['ก', 'ข', 'ค', 'ง'];
+    const STORAGE_KEY = 'netsat_prep_20q_history_v1';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadHistoryFromStorage();
+      renderSubjectCards();
+      renderHomeRecentStats();
+      updateNavBadge();
+      refreshIcons();
+    });
+
+    function loadHistoryFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        state.examHistory = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        state.examHistory = [];
+      }
+    }
+
+    function saveHistoryToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.examHistory));
+        updateNavBadge();
+        renderHomeRecentStats();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function updateNavBadge() {
+      const badge = document.getElementById('nav-history-badge');
+      if (state.examHistory.length > 0) {
+        badge.textContent = state.examHistory.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 3. PAGE ROUTING
+    // =========================================================================
+    function goToPage(pageNum) {
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById(`page-${i}`);
+        if (i === pageNum) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      }
+
+      const floatingBar = document.getElementById('floating-confirm-bar');
+      if (pageNum === 1 && state.selectedSubjectId) {
+        floatingBar.classList.remove('translate-y-40', 'opacity-0');
+        floatingBar.classList.add('translate-y-0', 'opacity-100');
+      } else {
+        floatingBar.classList.add('translate-y-40', 'opacity-0');
+        floatingBar.classList.remove('translate-y-0', 'opacity-100');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      refreshIcons();
+    }
+
+    function goHome() {
+      if (state.timerInterval && !confirm('กำลังทำข้อสอบอยู่ ต้องการออกและทิ้งความคืบหน้าหรือไม่?')) return;
+      stopTimer();
+      goToPage(1);
+    }
+
+    // =========================================================================
+    // 4. PAGE 1: SUBJECT CARDS + FLOATING WHITE CONFIRM CARD
+    // =========================================================================
+    function renderSubjectCards() {
+      const grid = document.getElementById('subjects-grid');
+      grid.innerHTML = '';
+
+      SUBJECTS_DATA.forEach(subj => {
+        const isSelected = state.selectedSubjectId === subj.id;
+        const card = document.createElement('div');
+        card.onclick = () => toggleSubjectSelection(subj.id);
+        card.className = `group relative rounded-2xl p-5 bg-white border-2 transition-all cursor-pointer select-none flex flex-col justify-between ${
+          isSelected
+            ? 'border-sky-600 ring-4 ring-sky-500/15 shadow-md -translate-y-0.5'
+            : 'border-slate-200/90 hover:border-sky-300 hover:shadow-md'
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-12 h-12 rounded-2xl ${subj.iconBg} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <i data-lucide="${subj.icon}" class="w-6 h-6"></i>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${subj.badgeBg}">
+                  ${subj.code}
+                </span>
+                <!-- Clean Checkbox without word 'ติ๊ก' -->
+                <div class="w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all ${
+                  isSelected
+                    ? 'border-sky-600 bg-sky-600 text-white shadow-sm'
+                    : 'border-slate-300 bg-white group-hover:border-sky-400'
+                }">
+                  ${isSelected ? '<i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>' : ''}
+                </div>
+              </div>
+            </div>
+
+            <h3 class="font-bold text-base sm:text-lg text-slate-900 mb-1.5 group-hover:text-sky-700 transition-colors">
+              ${subj.shortName}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed mb-4">
+              ${subj.subtitle}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium">
+            <span class="flex items-center gap-1 text-slate-600">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-sky-600"></i>
+              ${subj.questions.length} ข้อเต็มชุด
+            </span>
+            <span class="${isSelected ? 'text-sky-700 font-bold' : 'text-slate-400 group-hover:text-sky-600'}">
+              ${isSelected ? '✓ เลือกแล้ว' : 'เลือกวิชา'}
+            </span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      refreshIcons();
+    }
+
+    function toggleSubjectSelection(subjectId) {
+      if (state.selectedSubjectId === subjectId) {
+        clearSelectedSubject();
+        return;
+      }
+      state.selectedSubjectId = subjectId;
+      const subj = SUBJECTS_DATA.find(s => s.id === subjectId);
+
+      renderSubjectCards();
+      document.getElementById('selected-subject-label').innerHTML = `เลือกแล้ว: <strong class="text-sky-700">${subj.shortName}</strong>`;
+      document.getElementById('confirm-subject-name').textContent = subj.name;
+
+      const floatingBar = document.getElementById('floating-confirm-bar');
+      floatingBar.classList.remove('translate-y-40', 'opacity-0');
+      floatingBar.classList.add('translate-y-0', 'opacity-100');
+      refreshIcons();
+    }
+
+    function clearSelectedSubject() {
+      state.selectedSubjectId = null;
+      renderSubjectCards();
+      document.getElementById('selected-subject-label').textContent = 'ยังไม่ได้เลือกรายวิชา';
+      const floatingBar = document.getElementById('floating-confirm-bar');
+      floatingBar.classList.add('translate-y-40', 'opacity-0');
+      floatingBar.classList.remove('translate-y-0', 'opacity-100');
+    }
+
+    function confirmSubject() {
+      if (!state.selectedSubjectId) return;
+      state.currentSubject = SUBJECTS_DATA.find(s => s.id === state.selectedSubjectId);
+      populateSubjectDetails();
+      goToPage(2);
+    }
+
+    function renderHomeRecentStats() {
+      const container = document.getElementById('home-recent-stats');
+      if (state.examHistory.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white/75 border border-dashed border-slate-300 rounded-2xl p-6 text-center">
+            <p class="text-sm text-slate-500">ยังไม่มีประวัติการทำข้อสอบ เลือกรายวิชาด้านบนเพื่อเริ่มฝึกทำแบบทดสอบชุด 20 ข้อได้เลย!</p>
+          </div>
+        `;
+        return;
+      }
+
+      const recent = state.examHistory.slice(0, 2);
+      container.innerHTML = recent.map(item => `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold text-sky-600">${item.subjectName}</span>
+              <p class="text-[11px] text-slate-400 mt-0.5">${item.dateStr}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${
+              item.percentage >= 80 ? 'bg-emerald-100 text-emerald-700' :
+              item.percentage >= 50 ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700'
+            }">
+              ถูก ${item.correct}/${item.total} (${item.percentage}%)
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-600 pt-2 border-t border-slate-100">
+            <span>เวลาที่ใช้: <strong>${item.durationFormatted}</strong></span>
+            <span class="truncate max-w-[55%] text-slate-500" title="${item.recommendationSummary}">
+              ${item.weakTopics.length > 0 ? 'ควรทบทวน: ' + item.weakTopics.join(', ') : 'ยอดเยี่ยม! ถูกทุกข้อ'}
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. PAGE 2: SUBJECT DETAILS
+    // =========================================================================
+    function populateSubjectDetails() {
+      const subj = state.currentSubject;
+      const banner = document.getElementById('detail-banner');
+      banner.className = `p-6 sm:p-8 bg-gradient-to-r ${subj.color} text-white`;
+
+      document.getElementById('detail-code').textContent = subj.code;
+      document.getElementById('detail-title').textContent = subj.name;
+      document.getElementById('detail-subtitle').textContent = subj.subtitle;
+      document.getElementById('detail-q-count').textContent = `${subj.questions.length} ข้อ`;
+      document.getElementById('detail-time').textContent = subj.recommendedTime;
+      document.getElementById('detail-trend').textContent = subj.trendSummary;
+
+      const topicsContainer = document.getElementById('detail-topics');
+      topicsContainer.innerHTML = subj.topics.map(t => `
+        <span class="px-3.5 py-1.5 rounded-xl bg-sky-50 text-sky-800 border border-sky-200/80 text-xs sm:text-sm font-medium">
+          • ${t}
+        </span>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. PAGE 3: QUIZ ENGINE (NO QUESTION GRID NAVIGATOR)
+    // =========================================================================
+    function startQuiz() {
+      state.quizQuestions = shuffleArray(state.currentSubject.questions);
+      const totalQ = state.quizQuestions.length;
+      state.currentQuestionIndex = 0;
+      state.userAnswers = new Array(totalQ).fill(null);
+      state.flaggedQuestions = new Array(totalQ).fill(false);
+      state.elapsedSeconds = 0;
+
+      document.getElementById('quiz-subject-badge').textContent = state.currentSubject.shortName;
+      updateTimerDisplay();
+      startTimer();
+      renderQuizQuestion();
+      goToPage(3);
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerInterval = setInterval(() => {
+        state.elapsedSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(state.elapsedSeconds / 60)).padStart(2, '0');
+      const secs = String(state.elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('quiz-timer').textContent = `${mins}:${secs}`;
+    }
+
+    function formatThaiDuration(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      if (mins === 0) return `${secs} วินาที`;
+      return `${mins} นาที ${secs} วินาที`;
+    }
+
+    function toggleFlagQuestion() {
+      const idx = state.currentQuestionIndex;
+      state.flaggedQuestions[idx] = !state.flaggedQuestions[idx];
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const subj = state.currentSubject;
+      const idx = state.currentQuestionIndex;
+      const total = state.quizQuestions.length;
+      const q = state.quizQuestions[idx];
+      const answeredCount = state.userAnswers.filter(a => a !== null).length;
+
+      document.getElementById('quiz-progress-text').textContent = `ข้อที่ ${idx + 1} / ${total}`;
+      document.getElementById('quiz-answered-count').textContent = `ตอบแล้ว ${answeredCount}/${total}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+
+      const flagBtn = document.getElementById('btn-flag-q');
+      if (state.flaggedQuestions[idx]) {
+        flagBtn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-amber-400 bg-amber-100 text-amber-900 transition-colors flex items-center gap-1.5';
+        flagBtn.innerHTML = `<i data-lucide="flag" class="w-4 h-4 fill-current"></i><span>ปักธงแล้ว</span>`;
+      } else {
+        flagBtn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 transition-colors flex items-center gap-1.5';
+        flagBtn.innerHTML = `<i data-lucide="flag" class="w-4 h-4"></i><span>ปักธงทบทวน</span>`;
+      }
+
+      document.getElementById('q-number-badge').textContent = `ข้อที่ ${idx + 1} จาก ${total}`;
+      document.getElementById('q-year-badge').textContent = 'ข้อสอบจำลอง';
+      document.getElementById('q-topic-badge').innerHTML = `<i data-lucide="tag" class="w-3 h-3"></i><span>บทเรียน: ${q.topic}</span>`;
+      document.getElementById('q-prompt').textContent = q.prompt;
+
+      const choicesContainer = document.getElementById('q-choices');
+      choicesContainer.innerHTML = q.choices.map((choiceText, cIdx) => {
+        const isSelected = state.userAnswers[idx] === cIdx;
+        return `
+          <button onclick="selectAnswer(${cIdx})"
+            class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 group ${
+              isSelected
+                ? 'border-sky-600 bg-sky-50/75 shadow-sm'
+                : 'border-slate-200 hover:border-sky-300 hover:bg-slate-50/80 bg-white'
+            }">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-bold shrink-0 transition-colors ${
+              isSelected
+                ? 'bg-sky-600 text-white'
+                : 'bg-slate-100 text-slate-700 group-hover:bg-sky-100 group-hover:text-sky-700'
+            }">
+              ${THAI_CHOICE_LABELS[cIdx]}
+            </span>
+            <span class="question-text text-base text-slate-800 pt-1 leading-relaxed">
+              ${choiceText}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('btn-prev-q').disabled = idx === 0;
+      const btnNext = document.getElementById('btn-next-q');
+      const btnSubmit = document.getElementById('btn-submit-quiz');
+
+      if (idx === total - 1) {
+        btnNext.classList.add('hidden');
+        btnSubmit.classList.remove('hidden');
+      } else {
+        btnNext.classList.remove('hidden');
+        btnSubmit.classList.add('hidden');
+      }
+
+      refreshIcons();
+    }
+
+    function selectAnswer(choiceIdx) {
+      state.userAnswers[state.currentQuestionIndex] = choiceIdx;
+      renderQuizQuestion();
+    }
+
+    function prevQuestion() {
+      if (state.currentQuestionIndex > 0) {
+        state.currentQuestionIndex--;
+        renderQuizQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentQuestionIndex < state.quizQuestions.length - 1) {
+        state.currentQuestionIndex++;
+        renderQuizQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 7. SUBMISSION, ANALYTICS & SOLUTIONS UNDER CORRECT CHOICE
+    // =========================================================================
+    function attemptSubmitQuiz() {
+      const unansweredCount = state.userAnswers.filter(ans => ans === null).length;
+      if (unansweredCount > 0) {
+        document.getElementById('confirm-modal-msg').textContent =
+          `คุณยังไม่ได้เลือกคำตอบอีก ${unansweredCount} ข้อ ข้อที่เว้นว่างไว้จะถูกนับเป็นตอบผิด ต้องการส่งคำตอบเลยหรือไม่?`;
+        const modal = document.getElementById('confirm-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        finalizeQuizSubmission();
+      }
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function finalizeQuizSubmission() {
+      closeConfirmModal();
+      stopTimer();
+
+      const subj = state.currentSubject;
+      const questions = state.quizQuestions;
+      const total = questions.length;
+      let correctCount = 0;
+      const topicStats = {};
+
+      questions.forEach((q, idx) => {
+        if (!topicStats[q.topic]) {
+          topicStats[q.topic] = { total: 0, correct: 0 };
+        }
+        topicStats[q.topic].total++;
+
+        if (state.userAnswers[idx] === q.correctIndex) {
+          correctCount++;
+          topicStats[q.topic].correct++;
+        }
+      });
+
+      const wrongCount = total - correctCount;
+      const percentage = Math.round((correctCount / total) * 100);
+      const durationFormatted = formatThaiDuration(state.elapsedSeconds);
+
+      const weakTopics = Object.entries(topicStats)
+        .filter(([_, stat]) => (stat.correct / stat.total) < 0.75)
+        .map(([topic]) => topic);
+
+      let recommendationSummary = '';
+      if (wrongCount === 0) {
+        recommendationSummary = 'ยอดเยี่ยมมาก! คุณทำได้เต็ม 20/20 ข้อ แสดงว่าแม่นยำในเนื้อหาและแนวข้อสอบ NETSAT วิชานี้เป็นอย่างดี';
+      } else if (weakTopics.length === 0) {
+        recommendationSummary = `ทำได้ดีมาก (${percentage}%) มีความเข้าใจภาพรวมดีเยี่ยม แนะนำให้ทบทวนเฉพาะข้อที่ผิดพลาดเล็กน้อยในเฉลยด้านล่าง`;
+      } else {
+        recommendationSummary = `จากการวิเคราะห์ผลทั้ง 20 ข้อ แนะนำให้คุณไปศึกษาและฝึกทำโจทย์เพิ่มเติมในบทเรียนต่อไปนี้: ${weakTopics.join(', ')}`;
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('th-TH', {
+        year: 'numeric', month: 'short', day: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      }) + ' น.';
+
+      const record = {
+        id: Date.now(),
+        subjectId: subj.id,
+        subjectName: subj.shortName,
+        dateStr,
+        total,
+        correct: correctCount,
+        wrong: wrongCount,
+        percentage,
+        durationSeconds: state.elapsedSeconds,
+        durationFormatted,
+        topicStats,
+        weakTopics,
+        recommendationSummary
+      };
+
+      state.lastRecord = record;
+      state.examHistory.unshift(record);
+      saveHistoryToStorage();
+
+      renderResultsPage(record);
+      goToPage(4);
+      showToast('บันทึกสถิติการสอบ 20 ข้อเรียบร้อยแล้ว');
+    }
+
+    function renderResultsPage(record) {
+      document.getElementById('res-subject-name').textContent = record.subjectName;
+      document.getElementById('res-score-ratio').textContent = `${record.correct} / ${record.total}`;
+      document.getElementById('res-percentage').textContent = `${record.percentage}%`;
+
+      document.getElementById('stat-total').textContent = `${record.total} ข้อ`;
+      document.getElementById('stat-correct').textContent = `${record.correct} ข้อ`;
+      document.getElementById('stat-wrong').textContent = `${record.wrong} ข้อ`;
+      document.getElementById('stat-duration').textContent = record.durationFormatted;
+
+      // Topic Breakdown Bars
+      const topicBreakdownEl = document.getElementById('topic-breakdown-list');
+      topicBreakdownEl.innerHTML = Object.entries(record.topicStats).map(([topic, stat]) => {
+        const pct = Math.round((stat.correct / stat.total) * 100);
+        const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+        const textColor = pct >= 80 ? 'text-emerald-700' : pct >= 50 ? 'text-amber-700' : 'text-rose-700';
+        return `
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/70">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-700 truncate pr-2">${topic}</span>
+              <span class="${textColor} shrink-0">${stat.correct}/${stat.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Study Recommendations
+      document.getElementById('recommendation-text').textContent = record.recommendationSummary;
+      const weakList = document.getElementById('weak-topics-list');
+      if (record.weakTopics.length > 0) {
+        weakList.innerHTML = record.weakTopics.map(topic => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-800 text-xs font-semibold shadow-sm">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5 text-rose-500"></i>
+            ${topic}
+          </span>
+        `).join('');
+      } else {
+        weakList.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-semibold">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            ผ่านเกณฑ์ความแม่นยำครบทุกบทเรียน
+          </span>
+        `;
+      }
+
+      filterSolutions('all');
+    }
+
+    function filterSolutions(mode) {
+      const btnAll = document.getElementById('filter-all');
+      const btnWrong = document.getElementById('filter-wrong');
+      if (mode === 'all') {
+        btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition-colors';
+        btnWrong.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-rose-700 border border-rose-200 hover:bg-rose-50 transition-colors';
+      } else {
+        btnWrong.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white transition-colors';
+        btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-colors';
+      }
+
+      const solutionsContainer = document.getElementById('solutions-container');
+      const questions = state.quizQuestions;
+
+      const filteredItems = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => mode === 'all' || state.userAnswers[idx] !== q.correctIndex);
+
+      if (filteredItems.length === 0) {
+        solutionsContainer.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-8 text-center">
+            <p class="text-emerald-800 font-semibold">ไม่มีข้อที่ตอบผิดเลย! ยอดเยี่ยมมาก</p>
+          </div>
+        `;
+        return;
+      }
+
+      solutionsContainer.innerHTML = filteredItems.map(({ q, idx }) => {
+        const userAns = state.userAnswers[idx];
+        const isUserCorrect = userAns === q.correctIndex;
+
+        const choicesHtml = q.choices.map((choiceText, cIdx) => {
+          const isCorrectChoice = cIdx === q.correctIndex;
+          const isUserSelected = cIdx === userAns;
+
+          let cardStyle = 'border-slate-200 bg-white text-slate-700';
+          let badgeStyle = 'bg-slate-100 text-slate-600';
+          let statusTag = '';
+
+          if (isCorrectChoice) {
+            cardStyle = 'border-emerald-500 bg-emerald-50/70 text-emerald-950 ring-2 ring-emerald-500/20';
+            badgeStyle = 'bg-emerald-600 text-white';
+            statusTag = `<span class="ml-auto inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-semibold shrink-0"><i data-lucide="check" class="w-3 h-3"></i> คำตอบที่ถูกต้อง</span>`;
+          } else if (isUserSelected && !isCorrectChoice) {
+            cardStyle = 'border-rose-400 bg-rose-50/70 text-rose-950';
+            badgeStyle = 'bg-rose-600 text-white';
+            statusTag = `<span class="ml-auto inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-semibold shrink-0"><i data-lucide="x" class="w-3 h-3"></i> คำตอบที่คุณเลือก</span>`;
+          }
+
+          // Step-by-step solution directly underneath the correct choice
+          const solutionBlock = isCorrectChoice ? `
+            <div class="mt-3 pt-3 border-t border-emerald-200/90">
+              <div class="p-4 rounded-xl bg-white/95 border border-emerald-200 shadow-sm">
+                <div class="flex items-center gap-1.5 text-emerald-800 font-bold text-xs sm:text-sm mb-1.5">
+                  <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
+                  <span>วิธีทำและคำอธิบายเฉลย</span>
+                </div>
+                <div class="solution-text text-sm text-slate-700 leading-relaxed whitespace-pre-line">${q.solution}</div>
+              </div>
+            </div>
+          ` : '';
+
+          return `
+            <div class="p-4 rounded-2xl border-2 transition-all ${cardStyle}">
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${badgeStyle}">
+                  ${THAI_CHOICE_LABELS[cIdx]}
+                </span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="question-text text-sm sm:text-base font-medium leading-relaxed">${choiceText}</span>
+                    ${statusTag}
+                  </div>
+                  ${solutionBlock}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/90">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                  isUserCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                }">
+                  ข้อที่ ${idx + 1} • ${isUserCorrect ? 'ตอบถูก' : (userAns === null ? 'ไม่ได้ตอบ' : 'ตอบผิด')}
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 text-xs font-semibold">
+                  ${'ข้อสอบจำลอง'}
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium">
+                  บทเรียน: ${q.topic}
+                </span>
+              </div>
+            </div>
+
+            <p class="question-text text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-5 whitespace-pre-line">
+              ${q.prompt}
+            </p>
+
+            <div class="space-y-3">
+              ${choicesHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      refreshIcons();
+    }
+
+    function retakeQuiz() {
+      startQuiz();
+    }
+
+    // =========================================================================
+    // 8. STATISTICS MODAL & TOAST
+    // =========================================================================
+    function openStatsModal() {
+      const modalBody = document.getElementById('stats-modal-body');
+      const clearBtn = document.getElementById('btn-clear-history');
+
+      if (state.examHistory.length === 0) {
+        clearBtn.classList.add('hidden');
+        modalBody.innerHTML = `
+          <div class="py-12 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="clipboard-list" class="w-8 h-8"></i>
+            </div>
+            <h4 class="font-semibold text-slate-700 mb-1">ยังไม่มีบันทึกสถิติการสอบ</h4>
+            <p class="text-sm text-slate-500">เมื่อคุณทำแบบทดสอบ 20 ข้อเสร็จสิ้น ระบบจะบันทึกคะแนน เวลาที่ใช้ และคำแนะนำไว้ที่นี่</p>
+          </div>
+        `;
+      } else {
+        clearBtn.classList.remove('hidden');
+        modalBody.innerHTML = state.examHistory.map((item, index) => `
+          <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white transition-colors">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-700 text-xs font-bold">#${state.examHistory.length - index}</span>
+                  <h4 class="font-bold text-slate-900 text-sm sm:text-base">${item.subjectName}</h4>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
+                  <i data-lucide="calendar" class="w-3 h-3"></i>
+                  <span>${item.dateStr}</span>
+                </p>
+              </div>
+              <span class="px-3 py-1 rounded-xl text-xs sm:text-sm font-bold ${
+                item.percentage >= 80 ? 'bg-emerald-100 text-emerald-800' :
+                item.percentage >= 50 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
+              }">
+                คะแนน ${item.percentage}%
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mb-3">
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200/70">
+                <span class="text-slate-400 block">ทำทั้งหมด</span>
+                <strong class="text-slate-800 text-sm">${item.total} ข้อ</strong>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200/70">
+                <span class="text-slate-400 block">ตอบถูก</span>
+                <strong class="text-emerald-600 text-sm">${item.correct} ข้อ</strong>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200/70">
+                <span class="text-slate-400 block">ตอบผิด</span>
+                <strong class="text-rose-600 text-sm">${item.wrong} ข้อ</strong>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200/70">
+                <span class="text-slate-400 block">ระยะเวลา</span>
+                <strong class="text-amber-700 text-sm">${item.durationFormatted}</strong>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs text-indigo-950">
+              <strong class="text-indigo-800">คำแนะนำ:</strong> ${item.recommendationSummary}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const modal = document.getElementById('stats-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshIcons();
+    }
+
+    function closeStatsModal() {
+      const modal = document.getElementById('stats-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function clearExamHistory() {
+      state.examHistory = [];
+      saveHistoryToStorage();
+      openStatsModal();
+      showToast('ล้างประวัติสถิติการสอบทั้งหมดแล้ว');
+    }
+
+    window.addEventListener('beforeunload', (e) => {
+      if (state.timerInterval) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
